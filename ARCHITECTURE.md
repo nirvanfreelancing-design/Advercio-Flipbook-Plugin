@@ -61,3 +61,4 @@ realpath containment for every file operation; images re-encoded; PDFs never in 
 - `tests/integration/run.php` – security/integration suite run with `wp eval-file` against a live site (uses real HTTP for delivery, nonce and multipart tests).
 - `tests/browser` – Playwright: responsive matrix and admin end-to-end.
 - `bin/vendor.sh` copies pdf.js/StPageFlip from node_modules; `bin/build-zip.sh` stages `advercio-flipbook/` (no tests/dev files), lints PHP and writes `dist/advercio-flipbook.zip`.
+- `includes/class-updater.php` – answers WordPress' `update_plugins_github.com` filter from the latest GitHub release (asset URL pinned to this repo, 6 h cache); `.github/workflows/release.yml` builds and publishes releases from `main`.

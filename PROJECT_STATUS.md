@@ -1,7 +1,7 @@
 # Project Status
-**Version 1.0.0 — feature complete, all phases (0–10) done.** Branch: `claude/busy-franklin-3sf2o9`.
+**Version 1.1.0** — feature complete. Branch: `claude/busy-franklin-3sf2o9`.
 
-- Installable package: `dist/advercio-flipbook.zip` (+ `.sha256`), built by `bin/build-zip.sh`; verified install/activate/uninstall on a clean WordPress 6.8.3.
-- Verified (executed 2026-12-03): php -l, PHPCS/WPCS 0 issues, PHPStan L5 0 errors, ESLint 0, JS unit 10/10, integration+security 76/76, responsive 385/385, clean-install E2E 10/10. Details: docs/TEST-REPORT.md.
-- Docs: docs/INSTALLATION.md, USER-GUIDE.md, SECURITY.md, TEST-REPORT.md, KNOWN-LIMITATIONS.md.
-- Resume notes: tooling configs at repo root (phpcs.xml.dist, phpstan.neon.dist, eslint.config.js, composer.json, package.json). Vendor libs committed in advercio-flipbook/assets/vendor (regenerate with `npm run vendor`).
+- 1.1.0: GitHub-release updater (`includes/class-updater.php`, `Update URI` header) + `.github/workflows/release.yml` (publishes a release when the version on `main` changes); Elementor hardening (element-cache exclusion, editor re-render clean-up, `element_ready` hook).
+- Installable package: `dist/advercio-flipbook.zip` (+ `.sha256`), built by `bin/build-zip.sh`.
+- Verified (executed 2026-12-03): php -l, PHPCS/WPCS 0 issues, PHPStan L5 0 errors, ESLint 0, JS unit 10/10, integration+security 76/76, Elementor widget 19/19, re-render 2/2, updater 12/12 + real 1.1.0→1.1.1 update, responsive 385/385, clean-install E2E 10/10. Details: docs/TEST-REPORT.md.
+- Release flow: bump version (header + constant) and readme changelog → merge to main → Action publishes release → sites update.

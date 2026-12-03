@@ -1,0 +1,61 @@
+# Publishes a GitHub Release with advercio-flipbook.zip whenever the plugin
+# version on main changes. WordPress sites running the plugin then show the
+# update under Dashboard > Updates (or install it automatically if enabled).
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: ['advercio-flipbook/**', 'bin/build-zip.sh']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read plugin version
+        id: v
+        run: |
+          VERSION=$(grep -m1 -E '^\s*\*\s*Version:' advercio-flipbook/advercio-flipbook.php | awk '{print $NF}')
+          CONST=$(grep -m1 "ADVERCIO_FLIPBOOK_VERSION'," advercio-flipbook/advercio-flipbook.php | grep -oE "[0-9]+\.[0-9]+(\.[0-9]+)?")
+          if [ "$VERSION" != "$CONST" ]; then echo "Header version $VERSION != constant $CONST"; exit 1; fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if gh release view "v$VERSION" >/dev/null 2>&1; then echo "exists=1" >> "$GITHUB_OUTPUT"; else echo "exists=0" >> "$GITHUB_OUTPUT"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Check PHP syntax and JS unit tests
+        if: steps.v.outputs.exists == '0'
+        run: |
+          find advercio-flipbook -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+          node --test tests/js/*.test.js
+
+      - name: Build ZIP
+        if: steps.v.outputs.exists == '0'
+        run: bash bin/build-zip.sh
+
+      - name: Release notes from readme.txt
+        if: steps.v.outputs.exists == '0'
+        run: |
+          awk -v v="= ${{ steps.v.outputs.version }} =" '$0==v{f=1;next} /^= /&&f{exit} /^== /&&f{exit} f' advercio-flipbook/readme.txt > notes.md
+          [ -s notes.md ] || echo "Advercio Flipbook ${{ steps.v.outputs.version }}" > notes.md
+          cat notes.md
+
+      - name: Publish release
+        if: steps.v.outputs.exists == '0'
+        run: |
+          gh release create "v${{ steps.v.outputs.version }}" \
+            dist/advercio-flipbook.zip dist/advercio-flipbook.zip.sha256 \
+            --title "Advercio Flipbook ${{ steps.v.outputs.version }}" \
+            --notes-file notes.md --target "$GITHUB_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}

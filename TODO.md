@@ -15,4 +15,6 @@
 - [ ] Cross-browser run (Firefox, WebKit) of tests/browser
 - [ ] Optional server-side processing (Imagick/Ghostscript) for very large batch imports
 - [ ] Decompress /ObjStm for deeper active-content detection
-- [ ] CI workflow (lint + unit tests) on push
+- [x] CI workflow (lint + unit tests) on push
+- [x] Self-hosted updates from GitHub Releases
+- [ ] Confirm the first real release run of the Release workflow on main

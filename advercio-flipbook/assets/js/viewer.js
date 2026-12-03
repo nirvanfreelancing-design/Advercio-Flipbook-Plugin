@@ -1748,25 +1748,62 @@
 	} else {
 		scan();
 	}
-	// Viewers injected later (page builders, AJAX content).
+	// Viewers injected or removed later (page builders, AJAX content). Page
+	// builders such as Elementor re-render a widget on every setting change, so
+	// viewers whose element left the document are destroyed (frees the PDF
+	// document, worker and canvases). The delay tolerates drag-and-drop moves.
+	let gcTimer = 0;
+	const gc = () => {
+		gcTimer = 0;
+		instances.forEach( ( v ) => {
+			if ( ! v.root.isConnected ) {
+				v.destroy();
+			}
+		} );
+	};
+	const hasViewer = ( n ) => n.nodeType === 1 && ( n.matches( '.afb-viewer' ) || !! n.querySelector( '.afb-viewer' ) );
 	if ( global.MutationObserver ) {
 		let pending = false;
 		new MutationObserver( ( muts ) => {
-			if ( pending ) {
-				return;
-			}
+			let added = false;
+			let removed = false;
 			for ( const m of muts ) {
 				for ( const n of m.addedNodes ) {
-					if ( n.nodeType === 1 && ( n.matches( '.afb-viewer' ) || n.querySelector( '.afb-viewer' ) ) ) {
-						pending = true;
-						raf( () => {
-							pending = false;
-							scan();
-						} );
-						return;
-					}
+					added = added || hasViewer( n );
+				}
+				for ( const n of m.removedNodes ) {
+					removed = removed || hasViewer( n );
 				}
 			}
+			if ( added && ! pending ) {
+				pending = true;
+				raf( () => {
+					pending = false;
+					scan();
+				} );
+			}
+			if ( removed && instances.size && ! gcTimer ) {
+				gcTimer = setTimeout( gc, 1500 );
+			}
 		} ).observe( document.documentElement, { childList: true, subtree: true } );
+	}
+
+	// Elementor: start immediately when a widget is rendered (editor preview,
+	// popups, AJAX-loaded templates).
+	const hookElementor = () => {
+		const ef = global.elementorFrontend;
+		if ( ef && ef.hooks && ! hookElementor.done ) {
+			hookElementor.done = true;
+			ef.hooks.addAction( 'frontend/element_ready/advercio_flipbook.default', ( $scope ) => {
+				const el = $scope && $scope[ 0 ] ? $scope[ 0 ] : null;
+				if ( el ) {
+					scan( el );
+				}
+			} );
+		}
+	};
+	hookElementor();
+	if ( global.jQuery ) {
+		global.jQuery( global ).on( 'elementor/frontend/init', hookElementor );
 	}
 } )( typeof window !== 'undefined' ? window : globalThis );

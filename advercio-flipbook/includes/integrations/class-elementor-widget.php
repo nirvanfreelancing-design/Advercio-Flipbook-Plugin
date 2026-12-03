@@ -64,6 +64,16 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 	}
 
 	/**
+	 * Output depends on the visitor (password, login-only access, analytics for
+	 * editors), so Elementor's element cache must not store it.
+	 *
+	 * @return bool
+	 */
+	protected function is_dynamic_content(): bool {
+		return true;
+	}
+
+	/**
 	 * Scripts.
 	 *
 	 * @return array

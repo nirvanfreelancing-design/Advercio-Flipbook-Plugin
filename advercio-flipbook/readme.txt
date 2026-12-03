@@ -4,7 +4,7 @@ Tags: flipbook, pdf, magazine, catalog, page flip
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,10 @@ PDFs are stored outside public URLs and delivered only after an access check (st
 `.htaccess` rules are ignored by nginx. Storage folders use unguessable random names, but for full protection add `location ^~ /wp-content/uploads/advercio-flipbook/private/ { deny all; }` or define `ADVERCIO_FLIPBOOK_PRIVATE_DIR` in wp-config.php to a folder outside the web root.
 
 == Changelog ==
+
+= 1.1.0 =
+* One-click updates from GitHub Releases (Dashboard > Updates, auto-updates supported). No more re-uploading the ZIP.
+* Elementor: viewers start instantly in the editor and in popups, are cleaned up when the editor re-renders the widget, and the widget output is excluded from Elementor's element cache.
 
 = 1.0.0 =
 * Initial release.

@@ -29,6 +29,19 @@ The ZIP contains a single top-level folder `advercio-flipbook/`, including the b
   ```
 - Serve plugin assets from the same origin as the site, or add CORS headers if assets are rewritten to a CDN (PDF.js loads as an ES module).
 
+## Updates (no more re-uploading)
+From version 1.1.0 the plugin updates itself from this repository's **GitHub Releases**, like a plugin from WordPress.org:
+- New versions appear under **Dashboard → Updates** and on the **Plugins** screen with an **Update now** button.
+- Click **Enable auto-updates** on the Plugins screen to install new versions automatically (WordPress checks twice a day).
+- **Check for updates** (link under the plugin name) checks immediately.
+- Settings, flipbooks, PDFs and statistics are kept; the plugin's upgrade routine runs automatically.
+
+You need to upload the ZIP manually **once** to get version 1.1.0 (older versions don't contain the updater). Plugins → Add New → Upload Plugin → choose the ZIP → **Replace current with uploaded**.
+
+How a new version is published: change the code, raise `Version:` and `ADVERCIO_FLIPBOOK_VERSION` in `advercio-flipbook.php`, add a changelog entry in `readme.txt`, and merge into `main`. The **Release** GitHub Action builds `advercio-flipbook.zip` and publishes release `vX.Y.Z`; sites see it within 12 hours (or immediately with **Check for updates**).
+
+Security: only HTTPS downloads from `github.com/<this repository>/releases/download/…` are accepted; drafts and pre-releases are ignored. The site only *reads* public release data — no token is stored on your site. Add `define( 'ADVERCIO_FLIPBOOK_DISABLE_UPDATES', true );` to `wp-config.php` to turn update checks off. (If the repository is made private, sites can no longer download updates.)
+
 ## Uninstall
 Deleting the plugin keeps all flipbooks and files unless **Settings → Delete all data on uninstall** is enabled. With it enabled, uninstall removes flipbooks, PDFs, thumbnails, statistics, options and capabilities.
 

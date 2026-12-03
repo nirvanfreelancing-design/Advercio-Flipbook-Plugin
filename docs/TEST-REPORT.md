@@ -1,6 +1,6 @@
 # Test Report
 
-All results below were produced by actually running the listed commands in the build environment on 2026-12-03. Nothing is reported as passed without execution.
+Updated for 1.1.0. All results below were produced by actually running the listed commands in the build environment on 2026-12-03. Nothing is reported as passed without execution.
 
 **Environment:** WordPress 6.8.3, PHP 8.3.6, SQLite Database Integration 3.1.3 (MySQL 8.0 emulation), PHP built-in web server, Chromium via Playwright 1.63, Node 22.
 
@@ -15,6 +15,11 @@ All results below were produced by actually running the listed commands in the b
 | Responsive matrix | `node tests/browser/responsive.test.js <matrix-page>` | ✅ 385 / 385 passed |
 | ZIP install (clean site) | `wp plugin install dist/advercio-flipbook.zip --activate` | ✅ installed and activated, table/caps/CPT/cron/storage created |
 | End-to-end on clean install | `node tests/browser/admin-e2e.test.js <url> tests/fixtures/landscape.pdf` | ✅ 10 / 10 passed |
+| Elementor widget (stubbed Elementor API) | `wp eval-file tests/integration/elementor.php <id>` | ✅ 19 / 19 passed |
+| Editor re-render clean-up | `node tests/browser/rerender.test.js <page>` | ✅ 2 / 2 passed (5 re-renders → 1 live viewer) |
+| Updater checks | `wp eval-file tests/integration/updater.php` | ✅ 12 / 12 passed |
+| Real update via WordPress updater | 1.1.0 installed from ZIP, mocked GitHub release 1.1.1 (`tests/integration/updater-mock.php`), `wp plugin update` | ✅ updated to 1.1.1, still active, flipbooks kept, upgrade routine ran; E2E 10 / 10 afterwards |
+| Plugins screen | Playwright | ✅ "Check for updates" link and auto-update toggle shown; link without nonce → 403 |
 | Uninstall with "delete data" | `wp plugin deactivate advercio-flipbook --uninstall` | ✅ storage, option, table and capabilities removed; site pages kept |
 
 ## Integration & security suite (76 assertions)
@@ -42,7 +47,8 @@ Observed layout choice (D = double, S = single, width in px) e.g. desktop `D645 
 - 300-page PDF: 300 thumbnails generated. 155 MB / 120-page image PDF: uploaded in chunks past a 2 MB `upload_max_filesize`, processed in ~11 s using HTTP range requests (34 requests, no full download).
 
 ## Not tested here
-- Live Elementor editor (Elementor source requires a build step; widget code linted and uses the tested renderer).
+- Live Elementor editor (WordPress.org downloads blocked in the build environment; widget tested against a stub of Elementor's API).
+- Downloading a real release from GitHub (the sandbox cannot reach github.com release downloads; the download step was mocked, the install/upgrade step was real).
 - Real nginx / Apache servers (tested with PHP's built-in server; protection files content verified).
 - Real iOS/Android devices (tested with Chromium device emulation and touch-size viewports); Firefox/Safari engines.
 

@@ -50,6 +50,7 @@ final class Plugin {
 		Shortcode::init();
 		Integrations\Block::init();
 		Integrations\Elementor::init();
+		Updater::init();
 
 		if ( is_admin() ) {
 			Admin\Admin::init();

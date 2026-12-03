@@ -30,7 +30,7 @@ Only values that differ from the global defaults are stored per flipbook, so cha
 - **Shortcode**: `[advercio_flipbook id="123"]`
   Optional: `height="auto|600px|80vh"`, `layout="auto|single|double"`, `fit="container|width|height|actual"`, `theme="light|dark"`, `start="5"`, `max_width="900"`, `class="my-class"`.
 - **Gutenberg**: block **Advercio Flipbook** (choose flipbook, height, layout, fit, theme).
-- **Elementor**: widget **Advercio Flipbook** (same controls). Elementor is optional.
+- **Elementor**: search the widget panel for **Advercio Flipbook** (also under the *Advercio* category), drag it into any section/column/container, pick the flipbook, and optionally set height, layout, fit and theme (leave *Flipbook default* to use the flipbook's own settings). The viewer adapts to the column width, works in Elementor popups, tabs and accordions, and previews live in the editor. Tip: in narrow columns leave the height on *Automatic*. Elementor is optional.
 - **Share page**: with *Settings → Public share pages* on, published flipbooks get a full-screen page at `/flipbook/<slug>/`.
 
 ## 5. The reader
