@@ -186,10 +186,26 @@ final class Flipbook {
 	}
 
 	/**
+	 * File name used when the PDF is downloaded: the name it was uploaded with.
+	 *
+	 * @param \WP_Post $post Flipbook.
+	 * @return string
+	 */
+	public static function download_name( \WP_Post $post ): string {
+		$doc  = self::document( $post->ID );
+		$name = Pdf_Delivery::clean_name( (string) ( $doc['original'] ?? '' ) );
+		if ( '' === $name ) {
+			// Flipbooks uploaded before 1.1.1 only have a sanitized name: use the title.
+			$name = Pdf_Delivery::clean_name( html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ) );
+		}
+		return '' !== $name ? $name : 'flipbook-' . $post->ID . '.pdf';
+	}
+
+	/**
 	 * Document URL (access-checked endpoint).
 	 *
 	 * @param int  $id       ID.
-	 * @param bool $download Download disposition.
+	 * @param bool $download Download.
 	 * @return string
 	 */
 	public static function document_url( int $id, bool $download = false ): string {

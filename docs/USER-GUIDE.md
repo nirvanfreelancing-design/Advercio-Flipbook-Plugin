@@ -33,6 +33,10 @@ Only values that differ from the global defaults are stored per flipbook, so cha
 - **Elementor**: search the widget panel for **Advercio Flipbook** (also under the *Advercio* category), drag it into any section/column/container, pick the flipbook, and optionally set height, layout, fit and theme (leave *Flipbook default* to use the flipbook's own settings). The viewer adapts to the column width, works in Elementor popups, tabs and accordions, and previews live in the editor. Tip: in narrow columns leave the height on *Automatic*. Elementor is optional.
 - **Share page**: with *Settings → Public share pages* on, published flipbooks get a full-screen page at `/flipbook/<slug>/`.
 
+**Download file name**: downloads use the PDF's original file name (any language). Flipbooks uploaded before version 1.1.1 use the flipbook title instead; rename the flipbook or use *Replace PDF* to change it.
+
+**Fit mode tip**: *Fit container* shows whole pages inside the viewer. *Fit width* makes pages as wide as the column; with automatic height the viewer grows to the page height and visitors scroll the page.
+
 ## 5. The reader
 - Adapts to its container (not the device): double-page spreads where they fit, single pages otherwise. Works in narrow columns, sidebars, tabs and pop-ups.
 - Navigation: arrows, page slider, page number box, thumbnails, table of contents, search (highlights matching pages), zoom with pinch/pan, fullscreen, keyboard (←/→ or PageUp/PageDown/Space, Home/End, + / − / 0 for zoom, F for fullscreen, Esc), swipe.

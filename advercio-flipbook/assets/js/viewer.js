@@ -244,6 +244,19 @@
 	}
 
 	const instances = new Set();
+
+	let sbWidth = -1;
+	/** Width of classic (non-overlay) scrollbars; 0 on touch devices / overlay scrollbars. */
+	function scrollbarWidth() {
+		if ( sbWidth < 0 ) {
+			const d = document.createElement( 'div' );
+			d.style.cssText = 'position:absolute;top:-9999px;width:100px;height:100px;overflow:scroll';
+			document.body.appendChild( d );
+			sbWidth = d.offsetWidth - d.clientWidth;
+			d.remove();
+		}
+		return sbWidth;
+	}
 	let activeViewer = null;
 
 	/* ------------------------------------------------------------------ *
@@ -643,6 +656,9 @@
 			this.pf.on( 'flip', ( e ) => this.onFlip( e.data ) );
 			this.pf.on( 'changeState', ( e ) => {
 				this.root.classList.toggle( 'afb-flipping', e.data !== 'read' );
+				if ( e.data === 'flipping' && this.book.style.transform ) {
+					this.book.style.transform = '';
+				}
 				if ( e.data === 'flipping' && this.sound ) {
 					playFlipSound();
 				}
@@ -728,7 +744,8 @@
 			} else {
 				availH = r.clientHeight - chrome;
 			}
-			const L = Layout.compute( {
+			const growWithBook = auto && this.fit === 'width';
+			const opts = {
 				availW: width - padX * 2,
 				availH,
 				aspect: this.aspect,
@@ -736,11 +753,28 @@
 				zoom: this.zoom,
 				layout: this.s.layout,
 				pdfW: this.pdfW,
-			} );
+			};
+			let L = Layout.compute( opts );
+			if ( growWithBook ) {
+				// Fit width with automatic height: the viewer grows to the book's
+				// height and the page scrolls, instead of scrollbars inside the viewer.
+				const base = this.zoom === 1 ? L : Layout.compute( Object.assign( {}, opts, { zoom: 1 } ) );
+				L.rootH = Math.ceil( base.bookH + chrome );
+				L.overflowY = this.zoom > 1 && L.bookH > base.bookH + 1;
+			} else if ( L.overflowY && ! L.overflowX && this.zoom === 1 ) {
+				// A vertical scrollbar will take width: fit within what remains so no
+				// horizontal scrollbar appears as well.
+				const sb = scrollbarWidth();
+				if ( sb ) {
+					L = Layout.compute( Object.assign( {}, opts, { availW: opts.availW - sb } ) );
+				}
+			}
 			L.chrome = chrome;
 			L.auto = auto;
-			// Auto height: as tall as the book (capped), extra content scrolls inside the stage.
-			L.rootH = auto ? Math.ceil( Math.min( L.bookH, availH ) + chrome ) : 0;
+			if ( ! growWithBook ) {
+				// Auto height: as tall as the book (capped), extra content scrolls inside the stage.
+				L.rootH = auto ? Math.ceil( Math.min( L.bookH, availH ) + chrome ) : 0;
+			}
 			const prev = this.layout;
 			const same = prev && prev.double === L.double && Math.abs( prev.pageW - L.pageW ) < 1 && Math.abs( prev.pageH - L.pageH ) < 1 && prev.rootH === L.rootH;
 			this.lastW = width;
@@ -938,6 +972,30 @@
 			this.root.classList.toggle( 'afb-at-start', atStart );
 			this.root.classList.toggle( 'afb-at-end', atEnd );
 			this.live.textContent = fmt( t( 'pageOf' ), label, this.pageCount );
+			this.centerSpread();
+		}
+
+		/**
+		 * In two-page mode a cover (or back cover) shown alone sits on one half
+		 * of the spread; slide the book so that page is centred instead of
+		 * leaving an empty half. StPageFlip measures the pointer with
+		 * getBoundingClientRect(), so the transform does not affect dragging.
+		 */
+		centerSpread() {
+			const L = this.layout;
+			let x = 0;
+			if ( L && L.double && this.pf && this.zoom === 1 && ! L.overflowX ) {
+				const vis = this.visibleIndexes();
+				if ( vis.length === 1 ) {
+					const first = Layout.spreads( this.pageCount, !! this.s.show_cover )[ 0 ];
+					// The first single page is on the right half, any other on the left.
+					x = first && first.length === 1 && first[ 0 ] === vis[ 0 ] ? -L.pageW / 2 : L.pageW / 2;
+				}
+			}
+			const tf = x ? 'translateX(' + Math.round( x ) + 'px)' : '';
+			if ( this.book.style.transform !== tf ) {
+				this.book.style.transform = tf;
+			}
 		}
 
 		previewSlider() {

@@ -49,6 +49,46 @@ final class Pdf_Delivery {
 	}
 
 	/**
+	 * Human-readable PDF file name as uploaded (any language, spaces kept).
+	 * Removes paths, control and reserved characters; always ends in ".pdf".
+	 *
+	 * @param string $name Raw name.
+	 * @return string Clean name, or '' when nothing usable remains.
+	 */
+	public static function clean_name( string $name ): string {
+		$name = wp_basename( str_replace( '\\', '/', $name ) );
+		$name = (string) preg_replace( '/[\x00-\x1F\x7F"*\/:<>?\\\\|%;]+/u', '', $name );
+		$name = trim( (string) preg_replace( '/\s+/u', ' ', $name ), " .\t" );
+		$base = trim( (string) preg_replace( '/\.pdf$/i', '', $name ), ' .' );
+		if ( '' === $base || ! preg_match( '//u', $base ) ) {
+			return '';
+		}
+		if ( function_exists( 'mb_substr' ) ) {
+			$base = mb_substr( $base, 0, 150 );
+		}
+		return $base . '.pdf';
+	}
+
+	/**
+	 * Content-Disposition value: ASCII fallback plus UTF-8 name (RFC 6266/5987),
+	 * so names in Hindi and other scripts download unchanged.
+	 *
+	 * @param string $filename File name.
+	 * @param bool   $download Attachment disposition.
+	 * @return string
+	 */
+	public static function disposition( string $filename, bool $download ): string {
+		$name  = self::clean_name( $filename );
+		$name  = $name ? $name : 'document.pdf';
+		$ascii = (string) preg_replace( '/[^A-Za-z0-9 ._()\-]+/', '', remove_accents( $name ) );
+		$ascii = trim( (string) preg_replace( '/\s+/', ' ', $ascii ) );
+		if ( '' === $ascii || '.pdf' === strtolower( ltrim( $ascii, ' -_.' ) ) || ! preg_match( '/[A-Za-z0-9]/', preg_replace( '/\.pdf$/i', '', $ascii ) ) ) {
+			$ascii = 'document.pdf';
+		}
+		return ( $download ? 'attachment' : 'inline' ) . '; filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode( $name );
+	}
+
+	/**
 	 * Stream the file and exit.
 	 *
 	 * @param string $path     Absolute path (already access-checked and contained).
@@ -73,16 +113,13 @@ final class Pdf_Delivery {
 			@set_time_limit( 0 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 		}
 
-		$safe_name = preg_replace( '/[^A-Za-z0-9 ._\-]/', '', $filename );
-		$safe_name = $safe_name ? $safe_name : 'document.pdf';
-
 		header( 'Content-Type: application/pdf' );
 		header( 'X-Content-Type-Options: nosniff' );
 		header( 'Accept-Ranges: bytes' );
 		header( 'Cache-Control: private, max-age=3600' );
 		header( 'ETag: ' . $etag );
 		header( 'Last-Modified: ' . gmdate( 'D, d M Y H:i:s', $mtime ) . ' GMT' );
-		header( 'Content-Disposition: ' . ( $download ? 'attachment' : 'inline' ) . '; filename="' . $safe_name . '"' );
+		header( 'Content-Disposition: ' . self::disposition( $filename, $download ) );
 		header( 'X-Robots-Tag: noindex, nofollow' );
 
 		if ( false === $range ) {

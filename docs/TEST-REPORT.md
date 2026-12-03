@@ -1,6 +1,6 @@
 # Test Report
 
-Updated for 1.1.0. All results below were produced by actually running the listed commands in the build environment on 2026-12-03. Nothing is reported as passed without execution.
+Updated for 1.1.1. All results below were produced by actually running the listed commands in the build environment on 2026-12-03. Nothing is reported as passed without execution.
 
 **Environment:** WordPress 6.8.3, PHP 8.3.6, SQLite Database Integration 3.1.3 (MySQL 8.0 emulation), PHP built-in web server, Chromium via Playwright 1.63, Node 22.
 
@@ -20,6 +20,8 @@ Updated for 1.1.0. All results below were produced by actually running the liste
 | Updater checks | `wp eval-file tests/integration/updater.php` | ✅ 12 / 12 passed |
 | Real update via WordPress updater | 1.1.0 installed from ZIP, mocked GitHub release 1.1.1 (`tests/integration/updater-mock.php`), `wp plugin update` | ✅ updated to 1.1.1, still active, flipbooks kept, upgrade routine ran; E2E 10 / 10 afterwards |
 | Plugins screen | Playwright | ✅ "Check for updates" link and auto-update toggle shown; link without nonce → 403 |
+| 1.1.1 layout fixes | `node tests/browser/layout-fixes.test.js <share-url> <post-url>` with `tests/integration/theme-overlay-mock.php` (a fake theme header + floating buttons) | ✅ 15 / 15 passed; the same test on 1.1.0 fails 6 checks (share page covered, fit-width embed scrolling/cut off, cover off-centre) |
+| Original file name on download | E2E upload of `अवध प्रहरी 01-15 दिसम्बर 2026 (1).pdf` | ✅ 12 / 12; title and downloaded file name match the upload (browser run with a UTF-8 locale, as on any real device) |
 | Uninstall with "delete data" | `wp plugin deactivate advercio-flipbook --uninstall` | ✅ storage, option, table and capabilities removed; site pages kept |
 
 ## Integration & security suite (76 assertions)

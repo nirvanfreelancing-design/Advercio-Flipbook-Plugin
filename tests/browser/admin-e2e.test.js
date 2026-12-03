@@ -23,7 +23,8 @@ const { chromium } = require( 'playwright' );
 
 	await p.goto( base + '/wp-admin/admin.php?page=advercio-flipbook-create' );
 	const [ fc ] = await Promise.all( [ p.waitForEvent( 'filechooser' ), p.click( '.afb-drop' ) ] );
-	await fc.setFiles( pdf );
+	// Pass the bytes with the original name (handles non-ASCII names reliably).
+	await fc.setFiles( { name: require( 'path' ).basename( pdf ), mimeType: 'application/pdf', buffer: require( 'fs' ).readFileSync( pdf ) } );
 	await p.waitForSelector( '.afb-success, .afb-notice-box', { timeout: 180000 } );
 	ok( await p.locator( '.afb-success' ).count(), 'upload + processing succeeded' );
 
@@ -65,6 +66,15 @@ const { chromium } = require( 'playwright' );
 	await v.waitForTimeout( 1200 );
 	ok( ( await v.locator( '.afb-page-input' ).inputValue() ) !== '1', 'keyboard navigation works' );
 	const pdfUrl = await v.evaluate( () => document.querySelector( '.afb-viewer' ).__afb.cfg.pdf );
+	// Download keeps the uploaded file name (any language).
+	const fileName = require( 'path' ).basename( pdf );
+	const dl = await v.evaluate( () => document.querySelector( '.afb-viewer' ).__afb.cfg.download );
+	if ( dl ) {
+		const [ download ] = await Promise.all( [ v.waitForEvent( 'download' ), v.evaluate( () => document.querySelector( '.afb-viewer' ).__afb.downloadPdf() ) ] );
+		ok( download.suggestedFilename() === fileName, 'download named as uploaded (' + download.suggestedFilename() + ')' );
+		const title = await v.evaluate( () => document.querySelector( '.afb-viewer' ).__afb.cfg.title );
+		ok( title === fileName.replace( /\.pdf$/i, '' ) || /[-_]/.test( fileName ), 'title taken from file name (' + title + ')' );
+	}
 	ok( ! /uploads/.test( pdfUrl ), 'PDF served via protected endpoint, not an uploads URL' );
 
 	ok( errs.length === 0, 'no JS errors: ' + errs.join( ' | ' ) );

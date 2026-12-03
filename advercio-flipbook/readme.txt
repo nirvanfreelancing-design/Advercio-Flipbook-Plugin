@@ -4,7 +4,7 @@ Tags: flipbook, pdf, magazine, catalog, page flip
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,13 @@ PDFs are stored outside public URLs and delivered only after an access check (st
 `.htaccess` rules are ignored by nginx. Storage folders use unguessable random names, but for full protection add `location ^~ /wp-content/uploads/advercio-flipbook/private/ { deny all; }` or define `ADVERCIO_FLIPBOOK_PRIVATE_DIR` in wp-config.php to a folder outside the web root.
 
 == Changelog ==
+
+= 1.1.1 =
+* Fix: on the full-screen flipbook page, the theme's header, menu, logo and social buttons no longer cover the flipbook.
+* Fix: "Fit width" embeds in posts and pages were cut off with scrollbars inside the viewer; the viewer now grows to the page height instead.
+* Fix: a vertical scrollbar no longer also causes a horizontal one.
+* Improvement: the cover (and back cover) is centred when shown alone in two-page mode.
+* Fix: downloaded PDFs keep the name they were uploaded with, in any language (Hindi names were turned into long codes). New flipbook titles keep the file name as typed.
 
 = 1.1.0 =
 * One-click updates from GitHub Releases (Dashboard > Updates, auto-updates supported). No more re-uploading the ZIP.

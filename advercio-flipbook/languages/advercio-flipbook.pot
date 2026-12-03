@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T09:39:44+00:00\n"
-"Project-Id-Version: Advercio Flipbook 1.1.0\n"
+"POT-Creation-Date: 2026-12-03T10:54:11+00:00\n"
+"Project-Id-Version: Advercio Flipbook 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/advercio-flipbook\n"
 "X-Domain: advercio-flipbook\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -249,7 +249,7 @@ msgstr ""
 msgid "Flipbook viewer"
 msgstr ""
 
-#: includes/class-document-endpoint.php:86
+#: includes/class-document-endpoint.php:85
 msgid "Document not found."
 msgstr ""
 
@@ -268,7 +268,7 @@ msgid "The file exceeds the maximum allowed size."
 msgstr ""
 
 #: includes/class-pdf-validator.php:60
-#: includes/class-upload-manager.php:136
+#: includes/class-upload-manager.php:138
 msgid "The file is not a valid PDF (missing PDF signature)."
 msgstr ""
 
@@ -313,7 +313,7 @@ msgstr ""
 
 #: includes/class-rest-controller.php:370
 #: includes/class-rest-controller.php:384
-#: includes/class-rest-controller.php:738
+#: includes/class-rest-controller.php:743
 msgid "Flipbook not found."
 msgstr ""
 
@@ -322,7 +322,7 @@ msgid "Sorry, you are not allowed to upload files."
 msgstr ""
 
 #: includes/class-rest-controller.php:508
-#: includes/class-upload-manager.php:84
+#: includes/class-upload-manager.php:86
 msgid "Invalid upload session."
 msgstr ""
 
@@ -335,27 +335,27 @@ msgstr ""
 msgid "The selected media item is not a PDF."
 msgstr ""
 
-#: includes/class-rest-controller.php:606
+#: includes/class-rest-controller.php:611
 msgid "Untitled flipbook"
 msgstr ""
 
-#: includes/class-rest-controller.php:623
+#: includes/class-rest-controller.php:628
 msgid "Sorry, you are not allowed to publish flipbooks."
 msgstr ""
 
-#: includes/class-rest-controller.php:660
+#: includes/class-rest-controller.php:665
 msgid "The flipbook could not be deleted."
 msgstr ""
 
-#: includes/class-rest-controller.php:679
+#: includes/class-rest-controller.php:684
 msgid "No thumbnail received."
 msgstr ""
 
-#: includes/class-rest-controller.php:684
+#: includes/class-rest-controller.php:689
 msgid "Invalid page number."
 msgstr ""
 
-#: includes/class-rest-controller.php:822
+#: includes/class-rest-controller.php:827
 msgid "Sorry, you are not allowed to view these stats."
 msgstr ""
 
@@ -399,46 +399,46 @@ msgstr ""
 msgid "Invalid file size."
 msgstr ""
 
-#: includes/class-upload-manager.php:50
+#: includes/class-upload-manager.php:51
 msgid "Only PDF files are allowed."
 msgstr ""
 
-#: includes/class-upload-manager.php:53
-#: includes/class-upload-manager.php:173
+#: includes/class-upload-manager.php:54
+#: includes/class-upload-manager.php:175
 msgid "Upload directory is not writable."
 msgstr ""
 
-#: includes/class-upload-manager.php:58
+#: includes/class-upload-manager.php:59
 msgid "Not enough disk space for this upload."
 msgstr ""
 
-#: includes/class-upload-manager.php:88
-#: includes/class-upload-manager.php:93
-#: includes/class-upload-manager.php:97
+#: includes/class-upload-manager.php:90
+#: includes/class-upload-manager.php:95
+#: includes/class-upload-manager.php:99
 msgid "Upload session expired or not found."
 msgstr ""
 
-#: includes/class-upload-manager.php:118
+#: includes/class-upload-manager.php:120
 msgid "Invalid chunk size."
 msgstr ""
 
-#: includes/class-upload-manager.php:124
+#: includes/class-upload-manager.php:126
 msgid "Unexpected chunk offset."
 msgstr ""
 
-#: includes/class-upload-manager.php:132
+#: includes/class-upload-manager.php:134
 msgid "Chunk exceeds declared file size."
 msgstr ""
 
-#: includes/class-upload-manager.php:140
+#: includes/class-upload-manager.php:142
 msgid "Could not write upload chunk."
 msgstr ""
 
-#: includes/class-upload-manager.php:161
+#: includes/class-upload-manager.php:163
 msgid "Upload is incomplete."
 msgstr ""
 
-#: includes/class-upload-manager.php:179
+#: includes/class-upload-manager.php:181
 msgid "Could not store the PDF."
 msgstr ""
 

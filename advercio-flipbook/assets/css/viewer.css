@@ -97,7 +97,8 @@
 	min-width: 100%; min-height: 100%; width: max-content;
 	padding: var(--afb-pad);
 }
-.afb-book { position: relative; margin: auto; flex: 0 0 auto; }
+.afb-book { position: relative; margin: auto; flex: 0 0 auto; transition: transform 0.45s ease; }
+.afb-viewer.afb-zoomed .afb-book { transition: none; }
 .afb-book .stf__wrapper { width: 100%; height: 100%; padding: 0 !important; }
 .afb-book.stf__parent { touch-action: pan-y; }
 .afb-viewer.afb-zoomed .afb-book.stf__parent { touch-action: none; }

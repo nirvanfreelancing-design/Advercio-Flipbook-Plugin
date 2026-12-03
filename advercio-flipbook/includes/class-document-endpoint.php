@@ -71,8 +71,7 @@ final class Document_Endpoint {
 		if ( $download ) {
 			Analytics::record( $post->ID, 'download' );
 		}
-		$name = sanitize_title( get_the_title( $post ) );
-		Pdf_Delivery::stream( $path, ( $name ? $name : 'flipbook' ) . '.pdf', $download );
+		Pdf_Delivery::stream( $path, Flipbook::download_name( $post ), $download );
 	}
 
 	/**

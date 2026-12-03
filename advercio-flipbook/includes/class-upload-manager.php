@@ -45,6 +45,7 @@ final class Upload_Manager {
 		if ( $size > $max ) {
 			return new \WP_Error( 'afb_file_large', __( 'The file exceeds the maximum allowed size.', 'advercio-flipbook' ), array( 'status' => 413 ) );
 		}
+		$original = Pdf_Delivery::clean_name( $filename );
 		$filename = sanitize_file_name( $filename );
 		if ( ! preg_match( '/\.pdf$/i', $filename ) ) {
 			return new \WP_Error( 'afb_bad_ext', __( 'Only PDF files are allowed.', 'advercio-flipbook' ), array( 'status' => 415 ) );
@@ -63,6 +64,7 @@ final class Upload_Manager {
 			'size'     => $size,
 			'received' => 0,
 			'name'     => $filename,
+			'original' => $original,
 			'created'  => time(),
 		);
 		file_put_contents( self::path( $id, 'json' ), wp_json_encode( $session ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
@@ -185,6 +187,7 @@ final class Upload_Manager {
 			'file'       => $file,
 			'validation' => $result,
 			'name'       => $session['name'],
+			'original'   => (string) ( $session['original'] ?? '' ),
 		);
 	}
 

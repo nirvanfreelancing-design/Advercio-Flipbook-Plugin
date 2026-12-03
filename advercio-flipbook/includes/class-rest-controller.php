@@ -449,7 +449,7 @@ final class Rest_Controller {
 		if ( is_wp_error( $stored ) ) {
 			return $stored;
 		}
-		$title = $request['title'] ? $request['title'] : self::title_from_filename( $stored['name'] );
+		$title = $request['title'] ? $request['title'] : self::title_from_filename( (string) ( $stored['original'] ?? '' ) ? $stored['original'] : $stored['name'] );
 		$id    = wp_insert_post(
 			array(
 				'post_type'   => Post_Type::NAME,
@@ -573,6 +573,7 @@ final class Rest_Controller {
 				'token'       => $stored['token'],
 				'file'        => $stored['file'],
 				'name'        => sanitize_file_name( $stored['name'] ),
+				'original'    => Pdf_Delivery::clean_name( (string) ( $stored['original'] ?? $stored['name'] ) ),
 				'ver'         => substr( $stored['token'], 0, 8 ),
 				'thumb_token' => ! empty( $old['thumb_token'] ) ? $old['thumb_token'] : Storage::token( 12 ),
 				'thumb_ext'   => $old['thumb_ext'] ?? '',
@@ -602,8 +603,12 @@ final class Rest_Controller {
 	 * @return string
 	 */
 	private static function title_from_filename( string $name ): string {
-		$t = trim( preg_replace( '/[_\-]+/', ' ', preg_replace( '/\.pdf$/i', '', $name ) ) );
-		return $t ? ucwords( $t ) : __( 'Untitled flipbook', 'advercio-flipbook' );
+		$t = trim( (string) preg_replace( '/\.pdf$/i', '', $name ) );
+		// "my-catalog_2026" style names become words; names that already have spaces stay as typed.
+		if ( false === strpos( $t, ' ' ) ) {
+			$t = trim( (string) preg_replace( '/[_\-]+/', ' ', $t ) );
+		}
+		return '' !== $t ? $t : __( 'Untitled flipbook', 'advercio-flipbook' );
 	}
 
 	/**
