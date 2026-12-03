@@ -237,6 +237,16 @@ final class Settings {
 				'type'    => 'bool',
 				'default' => true,
 			),
+			// Share page address: /category/name/ (flipbooks with a category) or /flipbook/name/.
+			'share_url'           => array(
+				'type'    => 'enum',
+				'options' => array( 'category', 'flipbook' ),
+				'default' => 'category',
+			),
+			'category_archives'   => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
 		);
 	}
 

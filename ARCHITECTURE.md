@@ -57,6 +57,15 @@ from the parent's content box in document coordinates (`!important`, since theme
 it never reads the viewer's own size, so it cannot loop. Container fit becomes width fit unless the
 visitor picks a fit.
 
+## Categories (includes/class-categories.php, 1.2.0)
+The core `category` taxonomy is attached to the flipbook CPT. `post_type_link` builds `/<category path>/<post_name>/`
+from the main category (lowest term ID, `post_link_category` filter — same rule as `%category%`). No rewrite
+rules are added: a `request` filter resolves two-or-more-segment paths whose head is a category path and whose
+tail is a flipbook in that category, unless WordPress already matched an existing page/post/attachment.
+`template_redirect` 301s every other address of a published flipbook to its permalink. `pre_get_posts` adds the
+CPT to main category queries (minus logged-in-only flipbooks for visitors). The cover thumbnail is copied into
+the Media Library once (hash-checked) and set as featured image unless the user set their own.
+
 ## Security
 Capabilities on every REST route + `map_meta_cap` per post; nonces for cookie auth (never as
 authorization); `sanitize_*`/schema validation server-side; escaping in templates; `$wpdb->prepare`;

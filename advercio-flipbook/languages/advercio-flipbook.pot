@@ -8,15 +8,15 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T11:46:10+00:00\n"
-"Project-Id-Version: Advercio Flipbook 1.1.3\n"
+"POT-Creation-Date: 2026-12-03T12:10:11+00:00\n"
+"Project-Id-Version: Advercio Flipbook 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/advercio-flipbook\n"
 "X-Domain: advercio-flipbook\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: advercio-flipbook.php:3
-#: includes/admin/class-admin.php:65
+#: includes/admin/class-admin.php:66
 #: includes/integrations/class-elementor-widget.php:36
 #: templates/admin/shell.php:23
 #: assets/js/block.js:58
@@ -49,35 +49,35 @@ msgstr ""
 msgid "Advercio Flipbook requires PHP 7.4 or newer."
 msgstr ""
 
-#: includes/admin/class-admin.php:51
-#: includes/class-plugin.php:85
+#: includes/admin/class-admin.php:52
+#: includes/class-plugin.php:86
 #: templates/admin/shell.php:11
 msgid "Dashboard"
 msgstr ""
 
-#: includes/admin/class-admin.php:52
+#: includes/admin/class-admin.php:53
 msgid "Flipbook Library"
 msgstr ""
 
-#: includes/admin/class-admin.php:53
+#: includes/admin/class-admin.php:54
 msgid "Create Flipbook"
 msgstr ""
 
-#: includes/admin/class-admin.php:54
+#: includes/admin/class-admin.php:55
 msgid "Customize"
 msgstr ""
 
-#: includes/admin/class-admin.php:55
+#: includes/admin/class-admin.php:56
 #: templates/admin/shell.php:14
 msgid "Analytics"
 msgstr ""
 
-#: includes/admin/class-admin.php:56
+#: includes/admin/class-admin.php:57
 #: templates/admin/shell.php:15
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:65
+#: includes/admin/class-admin.php:66
 #: includes/class-post-type.php:40
 msgid "Flipbooks"
 msgstr ""
@@ -311,51 +311,59 @@ msgstr ""
 msgid "Advercio Flipbook: this flipbook has no PDF yet."
 msgstr ""
 
-#: includes/class-rest-controller.php:370
-#: includes/class-rest-controller.php:384
-#: includes/class-rest-controller.php:743
+#: includes/class-rest-controller.php:375
+#: includes/class-rest-controller.php:389
+#: includes/class-rest-controller.php:769
 msgid "Flipbook not found."
 msgstr ""
 
-#: includes/class-rest-controller.php:501
+#: includes/class-rest-controller.php:506
 msgid "Sorry, you are not allowed to upload files."
 msgstr ""
 
-#: includes/class-rest-controller.php:508
+#: includes/class-rest-controller.php:513
 #: includes/class-upload-manager.php:86
 msgid "Invalid upload session."
 msgstr ""
 
-#: includes/class-rest-controller.php:522
-#: includes/class-rest-controller.php:530
+#: includes/class-rest-controller.php:527
+#: includes/class-rest-controller.php:535
 msgid "Media item not found."
 msgstr ""
 
-#: includes/class-rest-controller.php:526
+#: includes/class-rest-controller.php:531
 msgid "The selected media item is not a PDF."
 msgstr ""
 
-#: includes/class-rest-controller.php:611
+#: includes/class-rest-controller.php:616
 msgid "Untitled flipbook"
 msgstr ""
 
-#: includes/class-rest-controller.php:628
+#: includes/class-rest-controller.php:633
 msgid "Sorry, you are not allowed to publish flipbooks."
 msgstr ""
 
-#: includes/class-rest-controller.php:665
+#: includes/class-rest-controller.php:649
+msgid "Sorry, you are not allowed to assign categories."
+msgstr ""
+
+#: includes/class-rest-controller.php:655
+msgid "Unknown category."
+msgstr ""
+
+#: includes/class-rest-controller.php:691
 msgid "The flipbook could not be deleted."
 msgstr ""
 
-#: includes/class-rest-controller.php:684
+#: includes/class-rest-controller.php:710
 msgid "No thumbnail received."
 msgstr ""
 
-#: includes/class-rest-controller.php:689
+#: includes/class-rest-controller.php:715
 msgid "Invalid page number."
 msgstr ""
 
-#: includes/class-rest-controller.php:827
+#: includes/class-rest-controller.php:853
 msgid "Sorry, you are not allowed to view these stats."
 msgstr ""
 

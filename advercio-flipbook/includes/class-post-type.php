@@ -52,7 +52,8 @@ final class Post_Type {
 					'slug'       => 'flipbook',
 					'with_front' => false,
 				) : false,
-				'supports'            => array( 'title', 'author' ),
+				'supports'            => array( 'title', 'author', 'thumbnail' ),
+				'taxonomies'          => array( 'category' ),
 				'capability_type'     => array( 'afb_flipbook', 'afb_flipbooks' ),
 				'map_meta_cap'        => true,
 			)
@@ -186,6 +187,7 @@ final class Post_Type {
 		if ( self::NAME !== get_post_type( $post_id ) ) {
 			return;
 		}
+		Categories::delete_cover_image( (int) $post_id );
 		Storage::delete_flipbook_files( (int) $post_id );
 		Analytics::delete_for( (int) $post_id );
 	}

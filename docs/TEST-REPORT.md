@@ -1,6 +1,6 @@
 # Test Report
 
-Updated for 1.1.3. All results below were produced by actually running the listed commands in the build environment on 2026-12-03. Nothing is reported as passed without execution.
+Updated for 1.2.0. All results below were produced by actually running the listed commands in the build environment on 2026-12-03. Nothing is reported as passed without execution.
 
 **Environment:** WordPress 6.8.3, PHP 8.3.6, SQLite Database Integration 3.1.3 (MySQL 8.0 emulation), PHP built-in web server, Chromium via Playwright 1.63, Node 22.
 
@@ -24,6 +24,9 @@ Updated for 1.1.3. All results below were produced by actually running the liste
 | Original file name on download | E2E upload of `अवध प्रहरी 01-15 दिसम्बर 2026 (1).pdf` | ✅ 12 / 12; title and downloaded file name match the upload (browser run with a UTF-8 locale, as on any real device) |
 | 1.1.2 phones and sharpness | `node tests/browser/mobile.test.js <url>` (360×740 @3x, 412×915 @2.6x, landscape; flipbook set to Two-page spread + Fit height) | ✅ 17 / 17; the same test on 1.1.1 fails 8 checks (page 534 px past the screen edge, text below screen density) |
 | 1.1.3 full screen width | `node tests/browser/fullwidth.test.js <post-url>` (post with `[advercio_flipbook id="18" width="full"]` in Twenty Twenty-Five; 1440, 820 and 390 px windows, window resize, fullscreen and back, plus a narrow centred column) | ✅ 26 / 26: edge to edge, pages fill ≥ 90 % of the width, no sideways page scroll, no inner scrollbars, stable layout, no JS errors. All suites above re-run on 1.1.3 with the same results (responsive 385, layout fixes 15, mobile 17 ×2, E2E 12, re-render 2, integration 76, Elementor 19, updater 12) |
+| 1.2.0 categories (server) | `wp eval-file tests/integration/categories.php <url> <flipbook-with-cover>` under `/%postname%/` | ✅ 38 / 38: anonymous 401, subscriber 403, flipbook editor without "assign categories" 403, unknown/tag/malformed IDs 400; cover becomes a media-library featured image once (user-chosen image kept); `/category/name/` link opens (Hindi category too); old `/flipbook/` and `?afb_flipbook=` links 301 (query args kept); other ticked category 301; wrong/unknown category or flipbook 404; listed on its category page with cover, not on others; logged-in-only and draft flipbooks hidden; settings off/`/flipbook/` mode honoured; generated image deleted with the flipbook |
+| 1.2.0 permalink styles | curl against `/%category%/%postname%/`, `/%year%/%monthnum%/%postname%/`, `/archives/%post_id%`, `/%postname%/` | ✅ category link opens the flipbook, old link redirects, normal posts, pages and category pages unchanged in all four |
+| 1.2.0 categories (admin) | `node tests/browser/categories-admin.test.js <url> <id>` | ✅ 9 / 9: picker lists categories (incl. Hindi, hierarchy), save changes the share link, link opens, selection persists, untick → `/flipbook/`, settings defaults, no JS errors. All earlier suites re-run on 1.2.0 with pretty permalinks: responsive 385, re-render 2, layout fixes 15, mobile 17 ×2, full width 26, E2E 12, integration 76, Elementor 19, updater 12, unit 11 |
 | Uninstall with "delete data" | `wp plugin deactivate advercio-flipbook --uninstall` | ✅ storage, option, table and capabilities removed; site pages kept |
 
 ## Integration & security suite (76 assertions)

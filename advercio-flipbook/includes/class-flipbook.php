@@ -202,6 +202,17 @@ final class Flipbook {
 	}
 
 	/**
+	 * Category IDs.
+	 *
+	 * @param int $id ID.
+	 * @return int[]
+	 */
+	public static function category_ids( int $id ): array {
+		$ids = wp_get_object_terms( $id, Categories::TAX, array( 'fields' => 'ids' ) );
+		return is_array( $ids ) ? array_map( 'intval', $ids ) : array();
+	}
+
+	/**
 	 * Document URL (access-checked endpoint).
 	 *
 	 * @param int  $id       ID.
@@ -238,6 +249,7 @@ final class Flipbook {
 			'thumbs'     => $thumb['pages'],
 			'thumbs_ver' => $thumb['ver'],
 			'settings'   => self::overrides( $id ),
+			'categories' => self::category_ids( $id ),
 			'shortcode'  => '[advercio_flipbook id="' . $id . '"]',
 			'link'       => ( Settings::get( 'share_page' ) && 'publish' === $post->post_status ) ? get_permalink( $post ) : '',
 			'modified'   => get_post_modified_time( 'c', true, $post ),

@@ -7,6 +7,7 @@ Scope: Advercio Flipbook 1.0.0 (all PHP in `includes/`, templates, REST API, PDF
 - Every REST route has a `permission_callback`. Object routes check `edit_post` / `delete_post` **on the specific flipbook** (object-level authorization), not just a general capability.
 - **Nonces are never used as authorization.** REST uses WordPress cookie auth + `wp_rest` nonce for CSRF protection, and *then* checks capabilities. Tested: cookie without nonce → unauthenticated; valid nonce without capability → 403.
 - Upload sessions are bound to the user who created them; other users get 404.
+- Categories (1.2.0): setting a flipbook's categories needs `edit_post` on that flipbook **and** the taxonomy's `assign_terms` capability; every ID must be an existing *category* term (unknown IDs and tags → 400). Category URLs are resolved read-only (`get_category_by_path` + `get_page_by_path`) and only when the flipbook is really in that category; existing posts, pages and attachments at the same address always win; WordPress's own query still enforces post status, so drafts and private flipbooks stay 404. Category pages hide *Logged-in users only* flipbooks from visitors. The old-link redirect uses `wp_safe_redirect` to the flipbook's own permalink.
 - Viewing: `Flipbook::can_view()` enforces post status (draft/private/pending), WordPress post passwords, and the "logged-in users only" option. Used by the renderer, the PDF endpoint and the analytics endpoint alike.
 
 ## Upload security

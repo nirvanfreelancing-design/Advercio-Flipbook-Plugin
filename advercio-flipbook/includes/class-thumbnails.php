@@ -74,6 +74,7 @@ final class Thumbnails {
 			$t          = Flipbook::thumbs( $post_id );
 			$t['cover'] = true;
 			update_post_meta( $post_id, '_afb_thumbs', $t );
+			Categories::sync_cover_image( $post_id );
 		}
 		return array(
 			'page' => $page,

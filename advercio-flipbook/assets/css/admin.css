@@ -293,3 +293,6 @@
 
 .afb-field > *, .afb-embed, .afb-code { min-width: 0; }
 .afb-editor-panel .afb-acc { min-width: 0; }
+.afb-cats { max-height: 180px; overflow: auto; border: 1px solid #dcdcea; border-radius: 8px; padding: 6px 10px; background: #fff; }
+.afb-cat { display: block; padding: 3px 0; font-size: 13px; cursor: pointer; }
+.afb-cat input { margin: 0 6px 0 0; vertical-align: -2px; }

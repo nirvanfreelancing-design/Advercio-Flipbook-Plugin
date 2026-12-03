@@ -31,7 +31,12 @@ Only values that differ from the global defaults are stored per flipbook, so cha
   Optional: `height="auto|600px|80vh"`, `layout="auto|single|double"`, `fit="container|width|height|actual"`, `theme="light|dark"`, `width="full"`, `start="5"`, `max_width="900"`, `class="my-class"`.
 - **Gutenberg**: block **Advercio Flipbook** (choose flipbook, height, width, layout, fit, theme).
 - **Elementor**: search the widget panel for **Advercio Flipbook** (also under the *Advercio* category), drag it into any section/column/container, pick the flipbook, and optionally set height, width, layout, fit and theme (leave *Flipbook default* to use the flipbook's own settings). The viewer adapts to the column width, works in Elementor popups, tabs and accordions, and previews live in the editor. Tip: in narrow columns leave the height on *Automatic*. Elementor is optional.
-- **Share page**: with *Settings → Public share pages* on, published flipbooks get a full-screen page at `/flipbook/<slug>/`.
+- **Share page**: with *Settings → Enable share pages* on, every published flipbook gets its own full-screen page. Its address is `/<category>/<flipbook-name>/` when the flipbook has a category (e.g. `/e-paper/my-magazine/`), otherwise `/flipbook/<flipbook-name>/`.
+
+**Categories**: in the flipbook editor, *Publishing → Categories* lists your WordPress categories (create them in *Posts → Categories*). Tick one or more and save:
+- the share link becomes `/<category>/<flipbook-name>/` (with several categories, the one with the lowest ID is used, as WordPress does for posts; sub-categories appear as `parent/child`); old `/flipbook/…` links and links through another ticked category redirect to it;
+- the flipbook is listed on those category pages together with your posts, with its cover as image (the cover is saved as the flipbook's featured image in the Media Library; a featured image you set yourself is kept). Drafts and *Logged-in users only* flipbooks are not listed for visitors.
+Settings → *Sharing & privacy*: **Share page address** (`/category/flipbook-name/` or always `/flipbook/flipbook-name/`) and **List flipbooks on category pages**. Category addresses need pretty permalinks (*Settings → Permalinks* not set to "Plain").
 
 **Download file name**: downloads use the PDF's original file name (any language). Flipbooks uploaded before version 1.1.1 use the flipbook title instead; rename the flipbook or use *Replace PDF* to change it.
 
@@ -52,7 +57,7 @@ Only values that differ from the global defaults are stored per flipbook, so cha
 **Flipbooks → Analytics**: views, page turns, downloads, prints, shares, fullscreen and searches per day and per flipbook. Views by editors of the flipbook are not counted; repeated events are throttled. No personal data or cookies are stored (counters only). Can be disabled in Settings.
 
 ## 7. Settings
-Upload limit, reject PDFs with active content, thumbnail width, generate thumbnails for every page, analytics on/off, public share pages, which roles may create flipbooks (none / own only / all), viewer defaults, delete data on uninstall.
+Upload limit, reject PDFs with active content, thumbnail width, generate thumbnails for every page, analytics on/off, public share pages, share page address, list flipbooks on category pages, which roles may create flipbooks (none / own only / all), viewer defaults, delete data on uninstall.
 
 ## 8. Replace or delete
 **Replace PDF** (in the editor) keeps the ID, shortcode, settings and statistics, and regenerates thumbnails. **Delete** removes the flipbook, its PDF, thumbnails and statistics.

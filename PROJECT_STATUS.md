@@ -1,6 +1,7 @@
 # Project Status
-**Version 1.1.3** — feature complete. Branch: `claude/busy-franklin-3sf2o9`.
+**Version 1.2.0** — feature complete. Branch: `claude/busy-franklin-3sf2o9`.
 
+- 1.2.0: WordPress categories for flipbooks (`includes/class-categories.php`): `/category/name/` share links with 301s from old links, listing on category pages, cover as featured image; settings `share_url`, `category_archives`.
 - 1.1.3: "Full screen width" option (`width_mode` setting, `width="full"` shortcode attribute, block/Elementor controls); viewer breaks out of the post column and pages fill the width.
 - 1.1.2: one whole page on narrow screens regardless of layout/fit settings; sharper rendering (2x–3x, zoom-aware).
 - 1.1.1: share page isolated from theme overlays, fit-width auto height, centred lone cover, original file names on download.

@@ -44,6 +44,7 @@ final class Plugin {
 		add_action( Activator::CRON, array( '\Advercio\Flipbook\Upload_Manager', 'cleanup' ) );
 
 		Post_Type::init();
+		Categories::init();
 		Rest_Controller::init();
 		Document_Endpoint::init();
 		Assets::init();

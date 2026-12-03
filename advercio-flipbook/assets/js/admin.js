@@ -896,6 +896,37 @@
 		};
 		[ title, status, access, password ].forEach( ( n ) => n.addEventListener( 'input', markDirty ) );
 
+		// WordPress categories (null: the user may not assign categories).
+		const cats = new Set( fb.categories || [] );
+		const catList = A.categories || null;
+		const catHint = h( 'p', { class: 'afb-help' } );
+		const updateCatHint = () => {
+			const first = catList && catList.filter( ( c ) => cats.has( c.id ) ).sort( ( a, b ) => a.id - b.id )[ 0 ];
+			catHint.textContent = first && A.options.catLinks ? sprintf( __( 'Link: /%s/ followed by the flipbook name. The category with the lowest ID is used when several are ticked.' ), decodeURIComponent( first.path ) ) : __( 'Shown on the category pages you tick. With a category the share link becomes /category/flipbook-name/.' );
+		};
+		const catBox = catList
+			? h(
+					'div',
+					{ class: 'afb-cats', role: 'group', 'aria-label': __( 'Categories' ) },
+					catList.length
+						? catList.map( ( c ) => {
+								const cb = h( 'input', { type: 'checkbox', value: c.id, checked: cats.has( c.id ) ? true : null } );
+								cb.addEventListener( 'change', () => {
+									if ( cb.checked ) {
+										cats.add( c.id );
+									} else {
+										cats.delete( c.id );
+									}
+									updateCatHint();
+									markDirty();
+								} );
+								return h( 'label', { class: 'afb-cat', style: 'padding-left:' + c.depth * 16 + 'px' }, cb, ' ', c.name );
+						  } )
+						: h( 'p', { class: 'afb-help' }, __( 'No categories yet. Create them in Posts → Categories.' ) )
+			  )
+			: null;
+		updateCatHint();
+
 		// Preview stage.
 		const frame = h( 'div', { class: 'afb-device' } );
 		const holder = h( 'div', { class: 'afb-device-screen' } );
@@ -1027,7 +1058,7 @@
 						s[ k ] = values[ k ];
 					}
 				} );
-				const res = await api( 'flipbooks/' + fb.id, { method: 'POST', body: { title: title.value, status: status.value, access: access.value, password: password.value, settings: s } } );
+				const res = await api( 'flipbooks/' + fb.id, { method: 'POST', body: Object.assign( { title: title.value, status: status.value, access: access.value, password: password.value, settings: s }, catList ? { categories: Array.from( cats ) } : {} ) } );
 				fb = res;
 				dirty = false;
 				saveBtn.classList.remove( 'is-pulse' );
@@ -1099,6 +1130,7 @@
 				'div',
 				{ class: 'afb-acc-body' },
 				h( 'div', { class: 'afb-field' }, h( 'label', null, __( 'Status' ) ), status ),
+				catBox ? h( 'div', { class: 'afb-field' }, h( 'label', null, __( 'Categories' ) ), catBox, catHint ) : null,
 				h( 'div', { class: 'afb-field' }, h( 'label', null, __( 'Who can view' ) ), access ),
 				h( 'div', { class: 'afb-field' }, h( 'label', null, __( 'Password' ) ), password ),
 				h( 'div', { class: 'afb-field' }, h( 'label', null, __( 'Embed' ) ), linkBox ),
@@ -1199,6 +1231,11 @@
 			i.addEventListener( 'change', () => ( o[ key ] = i.checked ) );
 			return h( 'div', { class: 'afb-field afb-field-toggle' }, h( 'label', { for: 'afb-o-' + key }, label ), i, help ? h( 'p', { class: 'afb-help' }, help ) : null );
 		};
+		const shareUrl = () => {
+			const sel = h( 'select', { class: 'afb-input', id: 'afb-o-share_url' }, [ [ 'category', __( '/category/flipbook-name/' ) ], [ 'flipbook', __( '/flipbook/flipbook-name/' ) ] ].map( ( [ v, l ] ) => h( 'option', { value: v, selected: o.share_url === v ? true : null }, l ) ) );
+			sel.addEventListener( 'change', () => ( o.share_url = sel.value ) );
+			return h( 'div', { class: 'afb-field' }, h( 'label', { for: 'afb-o-share_url' }, __( 'Share page address' ) ), sel, h( 'p', { class: 'afb-help' }, __( 'With the category address, flipbooks without a category keep /flipbook/flipbook-name/. Old links redirect automatically.' ) ) );
+		};
 		const roleRows = Object.keys( data.roles ).map( ( r ) => {
 			const sel = h( 'select', { class: 'afb-input', id: 'afb-r-' + r }, [ [ 'none', __( 'No access' ) ], [ 'own', __( 'Own flipbooks' ) ], [ 'all', __( 'All flipbooks' ) ] ].map( ( [ v, l ] ) => h( 'option', { value: v, selected: roles[ r ] === v ? true : null }, l ) ) );
 			sel.addEventListener( 'change', () => ( roles[ r ] = sel.value ) );
@@ -1229,7 +1266,7 @@
 					'div',
 					null,
 					h( 'div', { class: 'afb-card' }, h( 'h3', null, __( 'Uploads & processing' ) ), num( 'max_upload_mb', __( 'Maximum PDF size (MB)' ), sprintf( __( 'Uploads are chunked, so this can exceed the server limit (%d MB). Disk space and memory still apply.' ), A.options.serverMaxMb ), 1, 4096 ), num( 'thumb_width', __( 'Thumbnail width (px)' ), null, 120, 800 ), tog( 'generate_all_thumbs', __( 'Generate thumbnails for every page' ), __( 'Faster thumbnail panel and slider previews. The cover is always generated.' ) ), tog( 'reject_active_pdf', __( 'Reject PDFs with active content' ), __( 'Blocks PDFs containing JavaScript, launch actions, embedded files or XFA forms.' ) ) ),
-					h( 'div', { class: 'afb-card' }, h( 'h3', null, __( 'Sharing & privacy' ) ), tog( 'share_page', __( 'Enable share pages' ), __( 'Each published flipbook gets a full-screen page at /flipbook/{slug}.' ) ), tog( 'analytics', __( 'Collect anonymous statistics' ) ), tog( 'delete_data', __( 'Delete all data on uninstall' ), __( 'Removes flipbooks, PDFs, thumbnails, statistics and settings when the plugin is deleted.' ) ) ),
+					h( 'div', { class: 'afb-card' }, h( 'h3', null, __( 'Sharing & privacy' ) ), tog( 'share_page', __( 'Enable share pages' ), __( 'Each published flipbook gets its own full-screen page.' ) ), shareUrl(), tog( 'category_archives', __( 'List flipbooks on category pages' ), __( 'Flipbooks appear with your posts on the category pages they belong to, with the cover as image.' ) ), tog( 'analytics', __( 'Collect anonymous statistics' ) ), tog( 'delete_data', __( 'Delete all data on uninstall' ), __( 'Removes flipbooks, PDFs, thumbnails, statistics and settings when the plugin is deleted.' ) ) ),
 					roleRows.length && A.caps.settings ? h( 'div', { class: 'afb-card' }, h( 'h3', null, __( 'Role access' ) ), h( 'p', { class: 'afb-help' }, __( 'Administrators always have full access.' ) ), roleRows ) : null
 				),
 				h( 'div', { class: 'afb-card' }, h( 'h3', null, __( 'Default viewer settings' ) ), h( 'p', { class: 'afb-help' }, __( 'Used by every flipbook unless it overrides them in Customize.' ) ), fieldsForm( viewer, () => {} ) )

@@ -4,7 +4,7 @@ Tags: flipbook, pdf, magazine, catalog, page flip
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,11 @@ PDFs are stored outside public URLs and delivered only after an access check (st
 `.htaccess` rules are ignored by nginx. Storage folders use unguessable random names, but for full protection add `location ^~ /wp-content/uploads/advercio-flipbook/private/ { deny all; }` or define `ADVERCIO_FLIPBOOK_PRIVATE_DIR` in wp-config.php to a folder outside the web root.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: WordPress categories for flipbooks. Tick categories in the flipbook editor (Publishing section).
+* New: share links use the category instead of "flipbook", e.g. /e-paper/flipbook-name/. Old /flipbook/ links redirect automatically. Flipbooks without a category keep /flipbook/flipbook-name/. Choose the address in Settings > Sharing & privacy.
+* New: flipbooks are listed on their category pages with your posts (can be turned off in Settings); the cover becomes the flipbook's featured image so themes and Elementor show it.
 
 = 1.1.3 =
 * New: "Full screen width" option. The flipbook stretches edge to edge across the browser window, out of the post or page column, and its pages fill that width. Set Width in Flipbooks > Settings or per flipbook, use width="full" in the shortcode, or pick it in the block or Elementor widget.

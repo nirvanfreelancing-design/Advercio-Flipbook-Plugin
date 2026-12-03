@@ -104,23 +104,28 @@ final class Rest_Controller {
 					'callback'            => array( __CLASS__, 'update_item' ),
 					'permission_callback' => array( __CLASS__, 'can_edit_item' ),
 					'args'                => array(
-						'title'    => array(
+						'title'      => array(
 							'type'              => 'string',
 							'sanitize_callback' => 'sanitize_text_field',
 						),
-						'status'   => array(
+						'status'     => array(
 							'type' => 'string',
 							'enum' => array( 'publish', 'draft', 'private' ),
 						),
-						'access'   => array(
+						'access'     => array(
 							'type' => 'string',
 							'enum' => array( 'public', 'logged_in' ),
 						),
-						'password' => array(
+						'password'   => array(
 							'type'              => 'string',
 							'sanitize_callback' => 'sanitize_text_field',
 						),
-						'settings' => array(
+						'categories' => array(
+							'type'     => 'array',
+							'items'    => array( 'type' => 'integer' ),
+							'maxItems' => 100,
+						),
+						'settings'   => array(
 							'type'                 => 'object',
 							'properties'           => Settings::rest_schema(),
 							'additionalProperties' => false,
@@ -636,6 +641,27 @@ final class Rest_Controller {
 			$res = wp_update_post( wp_slash( $update ), true );
 			if ( is_wp_error( $res ) ) {
 				return $res;
+			}
+		}
+		if ( is_array( $request['categories'] ) ) {
+			$tax = get_taxonomy( Categories::TAX );
+			if ( ! $tax || ! current_user_can( $tax->cap->assign_terms ) ) {
+				return new \WP_Error( 'rest_cannot_assign_term', __( 'Sorry, you are not allowed to assign categories.', 'advercio-flipbook' ), array( 'status' => 403 ) );
+			}
+			$ids = array();
+			foreach ( $request['categories'] as $term_id ) {
+				$term = get_term( absint( $term_id ), Categories::TAX );
+				if ( ! $term instanceof \WP_Term ) {
+					return new \WP_Error( 'rest_invalid_term', __( 'Unknown category.', 'advercio-flipbook' ), array( 'status' => 400 ) );
+				}
+				$ids[] = $term->term_id;
+			}
+			$res = wp_set_object_terms( $post->ID, array_values( array_unique( $ids ) ), Categories::TAX );
+			if ( is_wp_error( $res ) ) {
+				return $res;
+			}
+			if ( $ids ) {
+				Categories::sync_cover_image( $post->ID );
 			}
 		}
 		if ( null !== $request['access'] ) {

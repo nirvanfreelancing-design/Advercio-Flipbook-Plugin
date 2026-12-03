@@ -9,6 +9,7 @@
 namespace Advercio\Flipbook\Admin;
 
 use Advercio\Flipbook\Assets;
+use Advercio\Flipbook\Categories;
 use Advercio\Flipbook\Flipbook;
 use Advercio\Flipbook\Post_Type;
 use Advercio\Flipbook\Renderer;
@@ -141,6 +142,7 @@ final class Admin {
 				'generateAll' => (bool) Settings::get( 'generate_all_thumbs' ),
 				'analytics'   => (bool) Settings::get( 'analytics' ),
 				'sharePage'   => (bool) Settings::get( 'share_page' ),
+				'catLinks'    => Categories::links_enabled(),
 			),
 			'defaults' => Settings::all()['viewer'],
 			'schema'   => Settings::viewer_schema(),
@@ -150,8 +152,9 @@ final class Admin {
 			$id   = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
 			$post = Flipbook::get( $id );
 			if ( $post && current_user_can( 'edit_post', $post->ID ) ) {
-				$data['id']      = $post->ID;
-				$data['preview'] = Renderer::config( $post );
+				$data['id']         = $post->ID;
+				$data['preview']    = Renderer::config( $post );
+				$data['categories'] = self::category_choices();
 			}
 		}
 		wp_add_inline_script( 'advercio-flipbook-admin', 'window.AdvercioFlipbookAdmin = ' . wp_json_encode( $data ) . ';', 'before' );
@@ -167,5 +170,48 @@ final class Admin {
 			$page = 'dashboard';
 		}
 		include ADVERCIO_FLIPBOOK_DIR . 'templates/admin/shell.php';
+	}
+
+	/**
+	 * Categories the current user may assign, in tree order with depth.
+	 *
+	 * @return array|null Null when the user cannot assign categories.
+	 */
+	private static function category_choices(): ?array {
+		$tax = get_taxonomy( Categories::TAX );
+		if ( ! $tax || ! current_user_can( $tax->cap->assign_terms ) ) {
+			return null;
+		}
+		$terms = get_terms(
+			array(
+				'taxonomy'   => Categories::TAX,
+				'hide_empty' => false,
+				'number'     => 2000,
+				'orderby'    => 'name',
+			)
+		);
+		if ( ! is_array( $terms ) ) {
+			return array();
+		}
+		$children = array();
+		foreach ( $terms as $t ) {
+			$children[ (int) $t->parent ][] = $t;
+		}
+		$out  = array();
+		$walk = static function ( int $parent_id, int $depth ) use ( &$walk, &$out, $children ) {
+			foreach ( $children[ $parent_id ] ?? array() as $t ) {
+				$out[] = array(
+					'id'    => (int) $t->term_id,
+					'name'  => html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ),
+					'path'  => Categories::path( $t ),
+					'depth' => $depth,
+				);
+				if ( $depth < 10 ) {
+					$walk( (int) $t->term_id, $depth + 1 );
+				}
+			}
+		};
+		$walk( 0, 0 );
+		return $out;
 	}
 }
