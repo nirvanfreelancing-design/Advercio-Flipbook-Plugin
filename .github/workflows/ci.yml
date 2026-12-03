@@ -9,7 +9,7 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: PHP syntax
         run: find advercio-flipbook tests -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
       - name: JS unit tests
