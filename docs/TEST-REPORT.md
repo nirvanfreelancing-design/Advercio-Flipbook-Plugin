@@ -1,6 +1,6 @@
 # Test Report
 
-Updated for 1.1.2. All results below were produced by actually running the listed commands in the build environment on 2026-12-03. Nothing is reported as passed without execution.
+Updated for 1.1.3. All results below were produced by actually running the listed commands in the build environment on 2026-12-03. Nothing is reported as passed without execution.
 
 **Environment:** WordPress 6.8.3, PHP 8.3.6, SQLite Database Integration 3.1.3 (MySQL 8.0 emulation), PHP built-in web server, Chromium via Playwright 1.63, Node 22.
 
@@ -10,7 +10,7 @@ Updated for 1.1.2. All results below were produced by actually running the liste
 | WordPress Coding Standards | `phpcs` (WPCS 3.1: WordPress-Extra + WordPress-Docs, `phpcs.xml.dist`) | ✅ 0 errors, 0 warnings |
 | Static analysis | `phpstan analyse` level 5 + WordPress stubs (`phpstan.neon.dist`) | ✅ No errors |
 | JavaScript lint | `eslint` (`eslint.config.js`) on admin/viewer/block JS and tests | ✅ 0 problems |
-| JS unit tests | `npm run test:unit` (layout engine) | ✅ 10 / 10 passed |
+| JS unit tests | `npm run test:unit` (layout engine) | ✅ 11 / 11 passed |
 | Integration + security | `wp eval-file tests/integration/run.php <url> tests/fixtures` | ✅ 76 / 76 passed |
 | Responsive matrix | `node tests/browser/responsive.test.js <matrix-page>` | ✅ 385 / 385 passed |
 | ZIP install (clean site) | `wp plugin install dist/advercio-flipbook.zip --activate` | ✅ installed and activated, table/caps/CPT/cron/storage created |
@@ -23,6 +23,7 @@ Updated for 1.1.2. All results below were produced by actually running the liste
 | 1.1.1 layout fixes | `node tests/browser/layout-fixes.test.js <share-url> <post-url>` with `tests/integration/theme-overlay-mock.php` (a fake theme header + floating buttons) | ✅ 15 / 15 passed; the same test on 1.1.0 fails 6 checks (share page covered, fit-width embed scrolling/cut off, cover off-centre) |
 | Original file name on download | E2E upload of `अवध प्रहरी 01-15 दिसम्बर 2026 (1).pdf` | ✅ 12 / 12; title and downloaded file name match the upload (browser run with a UTF-8 locale, as on any real device) |
 | 1.1.2 phones and sharpness | `node tests/browser/mobile.test.js <url>` (360×740 @3x, 412×915 @2.6x, landscape; flipbook set to Two-page spread + Fit height) | ✅ 17 / 17; the same test on 1.1.1 fails 8 checks (page 534 px past the screen edge, text below screen density) |
+| 1.1.3 full screen width | `node tests/browser/fullwidth.test.js <post-url>` (post with `[advercio_flipbook id="18" width="full"]` in Twenty Twenty-Five; 1440, 820 and 390 px windows, window resize, fullscreen and back, plus a narrow centred column) | ✅ 26 / 26: edge to edge, pages fill ≥ 90 % of the width, no sideways page scroll, no inner scrollbars, stable layout, no JS errors. All suites above re-run on 1.1.3 with the same results (responsive 385, layout fixes 15, mobile 17 ×2, E2E 12, re-render 2, integration 76, Elementor 19, updater 12) |
 | Uninstall with "delete data" | `wp plugin deactivate advercio-flipbook --uninstall` | ✅ storage, option, table and capabilities removed; site pages kept |
 
 ## Integration & security suite (76 assertions)

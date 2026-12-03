@@ -13,3 +13,4 @@
 13. **Updates** come from public GitHub Releases. If the repository becomes private or a release lacks the `advercio-flipbook.zip` asset, sites simply see no update. WordPress skips automatic updates on sites that are themselves Git checkouts.
 11. **Rich media** (video/audio/form fields/annotations other than links) inside PDFs is not rendered interactively.
 12. **Multisite**: works per site; network-wide activation creates storage/capabilities on the main site at activation time and on other sites on first use (not separately tested).
+14. **Full screen width** stretches the viewer to the window edges from inside the post column. A theme that clips its content area (`overflow: hidden` on a wrapper) cuts the sides off; use a full-width template or section there. Tested with the default block theme (Twenty Twenty-Five), a narrow centred column and a resized window, not with every theme.

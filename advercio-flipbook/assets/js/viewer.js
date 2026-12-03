@@ -692,12 +692,25 @@
 		/* -------------------------- Layout -------------------------- */
 		observe() {
 			this.onResize = () => this.requestLayout();
+			// Window size changes can move the column, so re-stretch full-width
+			// viewers; the ResizeObserver alone only re-lays out the book.
+			this.onWinResize = () => {
+				this.breakout();
+				this.requestLayout();
+			};
 			if ( global.ResizeObserver ) {
 				this.ro = new ResizeObserver( this.onResize );
 				this.ro.observe( this.root );
+				// The column a full-width viewer breaks out of can move or resize
+				// without a window resize (sidebars, late CSS, page builders).
+				if ( this.isFullWidth() && this.root.parentElement ) {
+					this.parentRo = new ResizeObserver( this.onWinResize );
+					this.parentRo.observe( this.root.parentElement );
+				}
 			}
-			global.addEventListener( 'resize', this.onResize );
-			global.addEventListener( 'orientationchange', this.onResize );
+			this.breakout();
+			global.addEventListener( 'resize', this.onWinResize );
+			global.addEventListener( 'orientationchange', this.onWinResize );
 			if ( global.visualViewport ) {
 				global.visualViewport.addEventListener( 'resize', this.onResize );
 			}
@@ -708,11 +721,61 @@
 					this.fsBtn.innerHTML = icon( fs ? 'exitFull' : 'full' );
 					this.fsBtn.setAttribute( 'aria-label', fs ? t( 'exitFull' ) : t( 'fullscreen' ) );
 				}
+				this.breakout();
 				this.requestLayout();
 			};
 			document.addEventListener( 'fullscreenchange', this.onFsChange );
 			document.addEventListener( 'webkitfullscreenchange', this.onFsChange );
 			document.addEventListener( 'keydown', this.onKey );
+		}
+
+		/** "Full screen width": edge to edge across the browser window. */
+		isFullWidth() {
+			return this.s.width_mode === 'full' && ! document.body.classList.contains( 'wp-admin' );
+		}
+
+		/**
+		 * Stretch a full-width viewer out of its (post/page) column to the window
+		 * edges. Measured from the parent's content box, so it does not depend on
+		 * our own size (no resize loops); runs on window resize only.
+		 */
+		breakout() {
+			const r = this.root;
+			const full = this.isFullWidth() && ! this.isFullscreen();
+			r.classList.toggle( 'afb-w-full', full );
+			const props = [ 'width', 'max-width', 'margin-left', 'margin-right' ];
+			if ( ! full ) {
+				if ( r.style.getPropertyValue( 'width' ) ) {
+					props.forEach( ( k ) => r.style.removeProperty( k ) );
+				}
+				return;
+			}
+			const parent = r.parentElement;
+			if ( ! parent ) {
+				return;
+			}
+			const pr = parent.getBoundingClientRect();
+			if ( pr.width < 1 ) {
+				return; // Hidden: retried on the next window resize / layout.
+			}
+			const cs = global.getComputedStyle( parent );
+			// Document coordinates: correct even when the page is scrolled sideways.
+			const left = pr.left + ( global.scrollX || 0 ) + ( parseFloat( cs.borderLeftWidth ) || 0 ) + ( parseFloat( cs.paddingLeft ) || 0 );
+			const vw = document.documentElement.clientWidth; // Excludes the page scrollbar.
+			// "important": themes centre post content with !important margins.
+			const set = ( k, v ) => r.style.setProperty( k, v, 'important' );
+			set( 'max-width', 'none' );
+			set( 'width', vw + 'px' );
+			set( 'margin-left', Math.round( -left ) + 'px' );
+			set( 'margin-right', '0' );
+		}
+
+		/** Fit used for layout: full-width viewers fill the width with their pages. */
+		effectiveFit() {
+			if ( ! this.fitChosen && this.fit === 'container' && this.isFullWidth() ) {
+				return 'width';
+			}
+			return this.fit;
 		}
 
 		requestLayout() {
@@ -757,12 +820,13 @@
 			} else {
 				availH = r.clientHeight - chrome;
 			}
-			const growWithBook = auto && this.fit === 'width';
+			const fit = this.effectiveFit();
+			const growWithBook = auto && fit === 'width';
 			const opts = {
 				availW: width - padX * 2,
 				availH,
 				aspect: this.aspect,
-				fit: this.fit,
+				fit,
 				fitChosen: !! this.fitChosen,
 				zoom: this.zoom,
 				layout: this.s.layout,
@@ -1746,8 +1810,11 @@
 			if ( this.ro ) {
 				this.ro.disconnect();
 			}
-			global.removeEventListener( 'resize', this.onResize );
-			global.removeEventListener( 'orientationchange', this.onResize );
+			if ( this.parentRo ) {
+				this.parentRo.disconnect();
+			}
+			global.removeEventListener( 'resize', this.onWinResize );
+			global.removeEventListener( 'orientationchange', this.onWinResize );
 			if ( global.visualViewport ) {
 				global.visualViewport.removeEventListener( 'resize', this.onResize );
 			}

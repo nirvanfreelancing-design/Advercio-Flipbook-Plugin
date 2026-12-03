@@ -37,6 +37,7 @@ final class Shortcode {
 				'theme'     => '',
 				'start'     => '',
 				'max_width' => '',
+				'width'     => '',
 				'class'     => '',
 			),
 			is_array( $atts ) ? $atts : array(),

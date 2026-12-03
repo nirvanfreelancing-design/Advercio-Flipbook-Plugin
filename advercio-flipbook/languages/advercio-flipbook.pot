@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T10:54:11+00:00\n"
-"Project-Id-Version: Advercio Flipbook 1.1.1\n"
+"POT-Creation-Date: 2026-12-03T11:46:10+00:00\n"
+"Project-Id-Version: Advercio Flipbook 1.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/advercio-flipbook\n"
 "X-Domain: advercio-flipbook\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -19,8 +19,8 @@ msgstr ""
 #: includes/admin/class-admin.php:65
 #: includes/integrations/class-elementor-widget.php:36
 #: templates/admin/shell.php:23
-#: assets/js/block.js:57
-#: assets/js/block.js:61
+#: assets/js/block.js:58
+#: assets/js/block.js:62
 msgid "Advercio Flipbook"
 msgstr ""
 
@@ -119,8 +119,8 @@ msgid "Zoom out"
 msgstr ""
 
 #: includes/class-assets.php:83
-#: includes/integrations/class-elementor-widget.php:174
-#: assets/js/block.js:50
+#: includes/integrations/class-elementor-widget.php:187
+#: assets/js/block.js:51
 msgid "Fit mode"
 msgstr ""
 
@@ -129,20 +129,20 @@ msgid "Fit to container"
 msgstr ""
 
 #: includes/class-assets.php:85
-#: includes/integrations/class-elementor-widget.php:179
-#: assets/js/block.js:50
+#: includes/integrations/class-elementor-widget.php:192
+#: assets/js/block.js:51
 msgid "Fit width"
 msgstr ""
 
 #: includes/class-assets.php:86
-#: includes/integrations/class-elementor-widget.php:180
-#: assets/js/block.js:50
+#: includes/integrations/class-elementor-widget.php:193
+#: assets/js/block.js:51
 msgid "Fit height"
 msgstr ""
 
 #: includes/class-assets.php:87
-#: includes/integrations/class-elementor-widget.php:181
-#: assets/js/block.js:50
+#: includes/integrations/class-elementor-widget.php:194
+#: assets/js/block.js:51
 msgid "Actual size"
 msgstr ""
 
@@ -234,14 +234,14 @@ msgid "Go to page"
 msgstr ""
 
 #: includes/class-assets.php:111
-#: includes/integrations/class-elementor-widget.php:165
-#: assets/js/block.js:49
+#: includes/integrations/class-elementor-widget.php:178
+#: assets/js/block.js:50
 msgid "Single page"
 msgstr ""
 
 #: includes/class-assets.php:112
-#: includes/integrations/class-elementor-widget.php:166
-#: assets/js/block.js:49
+#: includes/integrations/class-elementor-widget.php:179
+#: assets/js/block.js:50
 msgid "Two-page spread"
 msgstr ""
 
@@ -297,17 +297,17 @@ msgstr ""
 msgid "Flipbook"
 msgstr ""
 
-#: includes/class-renderer.php:153
+#: includes/class-renderer.php:154
 msgid "Advercio Flipbook: flipbook not found or not published."
 msgstr ""
 
 #. translators: %s: login URL
-#: includes/class-renderer.php:163
+#: includes/class-renderer.php:164
 #, php-format
 msgid "Please <a href=\"%s\">log in</a> to view this flipbook."
 msgstr ""
 
-#: includes/class-renderer.php:172
+#: includes/class-renderer.php:173
 msgid "Advercio Flipbook: this flipbook has no PDF yet."
 msgstr ""
 
@@ -453,11 +453,13 @@ msgstr ""
 
 #: includes/integrations/class-elementor-widget.php:138
 #: includes/integrations/class-elementor-widget.php:163
-#: includes/integrations/class-elementor-widget.php:177
-#: includes/integrations/class-elementor-widget.php:192
+#: includes/integrations/class-elementor-widget.php:176
+#: includes/integrations/class-elementor-widget.php:190
+#: includes/integrations/class-elementor-widget.php:205
 #: assets/js/block.js:49
 #: assets/js/block.js:50
 #: assets/js/block.js:51
+#: assets/js/block.js:52
 msgid "Flipbook default"
 msgstr ""
 
@@ -479,40 +481,54 @@ msgstr ""
 
 #: includes/integrations/class-elementor-widget.php:160
 #: assets/js/block.js:49
-msgid "Page layout"
+msgid "Width"
 msgstr ""
 
 #: includes/integrations/class-elementor-widget.php:164
+msgid "Column width"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:165
 #: assets/js/block.js:49
+msgid "Full screen width"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:173
+#: assets/js/block.js:50
+msgid "Page layout"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:177
+#: assets/js/block.js:50
 msgid "Adaptive"
 msgstr ""
 
-#: includes/integrations/class-elementor-widget.php:178
-#: assets/js/block.js:50
+#: includes/integrations/class-elementor-widget.php:191
+#: assets/js/block.js:51
 msgid "Fit container"
 msgstr ""
 
-#: includes/integrations/class-elementor-widget.php:189
-#: assets/js/block.js:51
+#: includes/integrations/class-elementor-widget.php:202
+#: assets/js/block.js:52
 msgid "Theme"
 msgstr ""
 
-#: includes/integrations/class-elementor-widget.php:193
-#: assets/js/block.js:51
+#: includes/integrations/class-elementor-widget.php:206
+#: assets/js/block.js:52
 msgid "Light"
 msgstr ""
 
-#: includes/integrations/class-elementor-widget.php:194
-#: assets/js/block.js:51
+#: includes/integrations/class-elementor-widget.php:207
+#: assets/js/block.js:52
 msgid "Dark"
 msgstr ""
 
-#: includes/integrations/class-elementor-widget.php:195
-#: assets/js/block.js:51
+#: includes/integrations/class-elementor-widget.php:208
+#: assets/js/block.js:52
 msgid "Follow system"
 msgstr ""
 
-#: includes/integrations/class-elementor-widget.php:211
+#: includes/integrations/class-elementor-widget.php:224
 msgid "Select a flipbook in the widget settings."
 msgstr ""
 
@@ -546,19 +562,23 @@ msgstr ""
 msgid "Leave empty to use the flipbook setting."
 msgstr ""
 
-#: assets/js/block.js:61
+#: assets/js/block.js:49
+msgid "Content column"
+msgstr ""
+
+#: assets/js/block.js:62
 msgid "Choose a flipbook to embed."
 msgstr ""
 
-#: assets/js/block.js:63
+#: assets/js/block.js:64
 msgid "Create a flipbook"
 msgstr ""
 
-#: assets/js/block.js:70
+#: assets/js/block.js:71
 msgid "pages"
 msgstr ""
 
-#: assets/js/block.js:70
+#: assets/js/block.js:71
 msgid "The interactive flipbook is shown on the published page."
 msgstr ""
 

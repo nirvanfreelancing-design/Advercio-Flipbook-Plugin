@@ -3,7 +3,7 @@
  * Plugin Name:       Advercio Flipbook
  * Plugin URI:        https://advercio.com/flipbook
  * Description:       Turn PDFs into responsive, realistic page-flip flipbooks. Self-hosted, secure and adaptive on every screen.
- * Version:           1.1.2
+ * Version:           1.1.3
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Advercio
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ADVERCIO_FLIPBOOK_VERSION', '1.1.2' );
+define( 'ADVERCIO_FLIPBOOK_VERSION', '1.1.3' );
 define( 'ADVERCIO_FLIPBOOK_FILE', __FILE__ );
 define( 'ADVERCIO_FLIPBOOK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ADVERCIO_FLIPBOOK_URL', plugin_dir_url( __FILE__ ) );

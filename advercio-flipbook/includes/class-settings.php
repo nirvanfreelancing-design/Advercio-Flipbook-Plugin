@@ -62,6 +62,11 @@ final class Settings {
 				'default' => 'auto',
 				'options' => array( 'auto', 'single', 'double' ),
 			),
+			'width_mode'        => array(
+				'type'    => 'enum',
+				'default' => 'content',
+				'options' => array( 'content', 'full' ),
+			),
 			'fit_mode'          => array(
 				'type'    => 'enum',
 				'default' => 'container',

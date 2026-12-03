@@ -703,6 +703,8 @@
 			transparent: __( 'Transparent' ),
 			single: __( 'Single page' ),
 			double: __( 'Two-page spread' ),
+			content: __( 'Content column' ),
+			full: __( 'Full screen width (pages fill it)' ),
 			container: __( 'Fit container' ),
 			width: __( 'Fit width' ),
 			height: __( 'Fit height' ),
@@ -719,6 +721,7 @@
 		{
 			title: __( 'Layout' ),
 			fields: [
+				[ 'width_mode', 'select', __( 'Width' ), [ 'content', 'full' ], __( 'Full screen width stretches the flipbook edge to edge, out of the post column, and its pages fill that width.' ) ],
 				[ 'layout', 'select', __( 'Page layout' ), [ 'auto', 'single', 'double' ], __( 'Adaptive picks single or double pages from the real available space.' ) ],
 				[ 'fit_mode', 'select', __( 'Fit mode' ), [ 'container', 'width', 'height', 'actual' ] ],
 				[ 'height_mode', 'select', __( 'Height' ), [ 'auto', 'fixed', 'viewport' ] ],

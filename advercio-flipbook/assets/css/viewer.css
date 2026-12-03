@@ -267,3 +267,7 @@ html.afb-noscroll, html.afb-noscroll body { overflow: hidden !important; }
 @media print {
 	.afb-toolbar, .afb-arrow, .afb-panel { display: none !important; }
 }
+
+/* Full screen width: stretched by JS to the window edges. */
+.afb-viewer.afb-w-full { border-radius: 0; max-width: none; }
+.afb-viewer.afb-w-full.afb-fullscreen { margin: 0 !important; width: 100% !important; }

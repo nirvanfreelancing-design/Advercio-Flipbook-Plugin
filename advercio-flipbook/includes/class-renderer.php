@@ -37,6 +37,7 @@ final class Renderer {
 			'start'      => 'start_page',
 			'start_page' => 'start_page',
 			'max_width'  => 'max_width',
+			'width'      => 'width_mode',
 		);
 		foreach ( $map as $att => $key ) {
 			if ( isset( $atts[ $att ] ) && '' !== $atts[ $att ] && null !== $atts[ $att ] ) {
@@ -134,7 +135,7 @@ final class Renderer {
 		} elseif ( 'viewport' === $s['height_mode'] ) {
 			$css .= 'height:' . (int) $s['height_vh'] . 'vh;height:' . (int) $s['height_vh'] . 'dvh;';
 		}
-		if ( $s['max_width'] > 0 ) {
+		if ( $s['max_width'] > 0 && 'full' !== $s['width_mode'] ) {
 			$css .= 'max-width:' . (int) $s['max_width'] . 'px;';
 		}
 		return $css;
@@ -184,6 +185,11 @@ final class Renderer {
 		$placeholder = $ratio < 1 ? $ratio * 2 : $ratio;
 		$style       = self::style_vars( $s ) . ( 'auto' === $s['height_mode'] ? '--afb-ratio:' . round( $placeholder, 4 ) . ';' : '' );
 		$classes     = array( 'afb-viewer', 'afb-theme-' . $s['theme'], 'afb-bg-' . $s['background_type'], 'afb-h-' . $s['height_mode'], 'afb-tb-' . $s['toolbar_position'], 'afb-tbs-' . $s['toolbar_style'] );
+		if ( 'full' === $s['width_mode'] ) {
+			// "alignfull" lets block themes' constrained layouts release the width.
+			$classes[] = 'afb-w-full';
+			$classes[] = 'alignfull';
+		}
 		if ( $class ) {
 			$classes[] = $class;
 		}

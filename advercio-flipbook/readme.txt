@@ -4,7 +4,7 @@ Tags: flipbook, pdf, magazine, catalog, page flip
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,9 @@ PDFs are stored outside public URLs and delivered only after an access check (st
 `.htaccess` rules are ignored by nginx. Storage folders use unguessable random names, but for full protection add `location ^~ /wp-content/uploads/advercio-flipbook/private/ { deny all; }` or define `ADVERCIO_FLIPBOOK_PRIVATE_DIR` in wp-config.php to a folder outside the web root.
 
 == Changelog ==
+
+= 1.1.3 =
+* New: "Full screen width" option. The flipbook stretches edge to edge across the browser window, out of the post or page column, and its pages fill that width. Set Width in Flipbooks > Settings or per flipbook, use width="full" in the shortcode, or pick it in the block or Elementor widget.
 
 = 1.1.2 =
 * Fix: on phones and narrow columns the page was cut off at both sides when a flipbook was set to "Two-page spread" or "Fit height". Narrow screens now always show one whole page; wider screens keep your settings.

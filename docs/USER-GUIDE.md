@@ -18,7 +18,7 @@ Open a flipbook to get a live preview with **Desktop / Tablet / Mobile** frames 
 | Section | Options |
 |---|---|
 | Appearance | Light/dark theme, accent colour, background (solid, gradient, image) |
-| Layout | Auto / single / double page, fit mode (Container, Width, Height, Actual size), height (auto, fixed px, % of viewport), max width, cover shown alone |
+| Layout | Auto / single / double page, fit mode (Container, Width, Height, Actual size), height (auto, fixed px, % of viewport), width (content column or full screen width), max width, cover shown alone |
 | Pages | Page shadows and strength, flip speed, page-corner hints, start page |
 | Toolbar | Position (top/bottom), style (floating/bar), each button on/off (thumbnails, contents, search, zoom, fullscreen, download, print, share, sound) |
 | Branding | Logo + link, title, "powered by" badge |
@@ -28,14 +28,16 @@ Only values that differ from the global defaults are stored per flipbook, so cha
 
 ## 4. Embed
 - **Shortcode**: `[advercio_flipbook id="123"]`
-  Optional: `height="auto|600px|80vh"`, `layout="auto|single|double"`, `fit="container|width|height|actual"`, `theme="light|dark"`, `start="5"`, `max_width="900"`, `class="my-class"`.
-- **Gutenberg**: block **Advercio Flipbook** (choose flipbook, height, layout, fit, theme).
-- **Elementor**: search the widget panel for **Advercio Flipbook** (also under the *Advercio* category), drag it into any section/column/container, pick the flipbook, and optionally set height, layout, fit and theme (leave *Flipbook default* to use the flipbook's own settings). The viewer adapts to the column width, works in Elementor popups, tabs and accordions, and previews live in the editor. Tip: in narrow columns leave the height on *Automatic*. Elementor is optional.
+  Optional: `height="auto|600px|80vh"`, `layout="auto|single|double"`, `fit="container|width|height|actual"`, `theme="light|dark"`, `width="full"`, `start="5"`, `max_width="900"`, `class="my-class"`.
+- **Gutenberg**: block **Advercio Flipbook** (choose flipbook, height, width, layout, fit, theme).
+- **Elementor**: search the widget panel for **Advercio Flipbook** (also under the *Advercio* category), drag it into any section/column/container, pick the flipbook, and optionally set height, width, layout, fit and theme (leave *Flipbook default* to use the flipbook's own settings). The viewer adapts to the column width, works in Elementor popups, tabs and accordions, and previews live in the editor. Tip: in narrow columns leave the height on *Automatic*. Elementor is optional.
 - **Share page**: with *Settings → Public share pages* on, published flipbooks get a full-screen page at `/flipbook/<slug>/`.
 
 **Download file name**: downloads use the PDF's original file name (any language). Flipbooks uploaded before version 1.1.1 use the flipbook title instead; rename the flipbook or use *Replace PDF* to change it.
 
 **Phones**: on screens or columns narrower than 560 px the reader always shows one whole page that fits the width, even if the flipbook is set to *Two-page spread*, *Fit height* or *Actual size* (visitors can still zoom, or pick a fit mode in the toolbar).
+
+**Full screen width**: set *Width → Full screen width* (in Flipbooks → Settings for all flipbooks, in a flipbook's Customize tab, in the block or Elementor widget) or add `width="full"` to the shortcode, e.g. `[advercio_flipbook id="123" width="full"]`. The flipbook then breaks out of the post column and spans the whole browser window, and its pages are sized to fill that width (with automatic height the viewer grows to the page height). Themes that clip their content area (`overflow: hidden`) can cut it off; in that case use a full-width page template or an Elementor full-width section.
 
 **Fit mode tip**: *Fit container* shows whole pages inside the viewer. *Fit width* makes pages as wide as the column; with automatic height the viewer grows to the page height and visitors scroll the page.
 

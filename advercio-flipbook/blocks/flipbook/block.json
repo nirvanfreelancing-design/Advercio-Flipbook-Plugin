@@ -11,6 +11,7 @@
 	"attributes": {
 		"id": { "type": "number", "default": 0 },
 		"height": { "type": "string", "default": "" },
+		"width": { "type": "string", "default": "" },
 		"layout": { "type": "string", "default": "" },
 		"fit": { "type": "string", "default": "" },
 		"theme": { "type": "string", "default": "" }

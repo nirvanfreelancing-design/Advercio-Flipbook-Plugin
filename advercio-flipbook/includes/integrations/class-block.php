@@ -72,6 +72,7 @@ final class Block {
 			$id,
 			array(
 				'height' => $attributes['height'] ?? '',
+				'width'  => $attributes['width'] ?? '',
 				'layout' => $attributes['layout'] ?? '',
 				'fit'    => $attributes['fit'] ?? '',
 				'theme'  => $attributes['theme'] ?? '',

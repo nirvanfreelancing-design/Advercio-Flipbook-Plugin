@@ -50,6 +50,12 @@ changes and has an oscillation guard (scrollbar feedback loops). Pages are lazy:
 spread ±2 have canvases; far canvases are released. Canvases are re-rendered only if the display size
 grows > 20 % past the rendered resolution. StPageFlip runs in "stretch" mode inside a box we size
 explicitly; we flip its orientation by mutating its settings – no re-instantiation, no PDF reload.
+Full screen width (`width_mode: full`, 1.1.3): the root gets `alignfull` (block themes release it from
+constrained layouts) and `breakout()` sets `width: 100vw-equivalent` plus a negative left margin measured
+from the parent's content box in document coordinates (`!important`, since themes centre content with
+`!important` margins). It reruns on window resize, fullscreen changes and a ResizeObserver on the parent;
+it never reads the viewer's own size, so it cannot loop. Container fit becomes width fit unless the
+visitor picks a fit.
 
 ## Security
 Capabilities on every REST route + `map_meta_cap` per post; nonces for cookie auth (never as

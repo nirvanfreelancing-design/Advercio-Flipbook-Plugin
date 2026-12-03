@@ -155,6 +155,19 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 			)
 		);
 		$this->add_control(
+			'width_mode',
+			array(
+				'label'   => __( 'Width', 'advercio-flipbook' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'options' => array(
+					''        => __( 'Flipbook default', 'advercio-flipbook' ),
+					'content' => __( 'Column width', 'advercio-flipbook' ),
+					'full'    => __( 'Full screen width', 'advercio-flipbook' ),
+				),
+				'default' => '',
+			)
+		);
+		$this->add_control(
 			'layout',
 			array(
 				'label'   => __( 'Page layout', 'advercio-flipbook' ),
@@ -226,6 +239,7 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 			$id,
 			array(
 				'height' => $height,
+				'width'  => $s['width_mode'] ?? '',
 				'layout' => $s['layout'] ?? '',
 				'fit'    => $s['fit'] ?? '',
 				'theme'  => $s['theme'] ?? '',
