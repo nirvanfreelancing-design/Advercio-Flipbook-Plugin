@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "advercio/flipbook",
+	"title": "Advercio Flipbook",
+	"category": "media",
+	"icon": "book-alt",
+	"description": "Embed a responsive PDF flipbook.",
+	"keywords": [ "pdf", "flipbook", "magazine", "catalog", "brochure" ],
+	"textdomain": "advercio-flipbook",
+	"attributes": {
+		"id": { "type": "number", "default": 0 },
+		"height": { "type": "string", "default": "" },
+		"layout": { "type": "string", "default": "" },
+		"fit": { "type": "string", "default": "" },
+		"theme": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true }
+	},
+	"editorScript": "advercio-flipbook-block",
+	"editorStyle": "advercio-flipbook-block"
+}
