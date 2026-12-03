@@ -1,0 +1,47 @@
+=== Advercio Flipbook ===
+Contributors: advercio
+Tags: flipbook, pdf, magazine, catalog, page flip
+Requires at least: 6.2
+Tested up to: 6.8
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Turn PDFs into realistic, responsive page-flip flipbooks. Self-hosted, secure, adaptive on every screen.
+
+== Description ==
+
+Advercio Flipbook converts PDF documents into interactive flipbooks with realistic 3D page turns – entirely on your own server, with no external conversion service.
+
+* **One adaptive viewer** – measures the space it really has (ResizeObserver) and chooses single or two-page layout, page size and toolbar layout automatically. Works in narrow Elementor columns, Gutenberg containers, sidebars and fullscreen.
+* **Fit modes** – fit container, fit width, fit height and actual size, plus zoom and pinch-zoom.
+* **Reader tools** – page slider with previews, thumbnails, table of contents, full-text search, keyboard navigation, touch swipe, clickable PDF links, fullscreen, share, download, print and optional page-flip sound.
+* **Fast with large PDFs** – chunked uploads beyond the PHP upload limit, HTTP range streaming, lazy page rendering and memory-aware canvas budgets.
+* **Premium dashboard** – library with covers, drag-and-drop uploads, live customization editor with desktop/tablet/mobile previews, analytics and settings.
+* **Secure by design** – private PDF storage, access-checked delivery, file-signature and MIME checks, active-content rejection, capability checks on every REST route, re-encoded thumbnails.
+* **Embed anywhere** – `[advercio_flipbook id="123"]` shortcode, Gutenberg block, Elementor widget (optional) and full-screen share pages.
+
+== Installation ==
+
+1. WordPress Admin → Plugins → Add New Plugin → Upload Plugin, choose `advercio-flipbook.zip`, Install, Activate.
+2. Open **Flipbooks → Create**, drop a PDF and keep the tab open while pages are processed.
+3. Customize it, then embed it with the shortcode, the "Advercio Flipbook" block or the Elementor widget.
+
+== Frequently Asked Questions ==
+
+= Is my PDF protected? =
+PDFs are stored outside public URLs and delivered only after an access check (status, password, "logged-in users only"). Anyone who can view a flipbook necessarily receives the PDF data in their browser, so this is access control, not DRM.
+
+= My server uses nginx =
+`.htaccess` rules are ignored by nginx. Storage folders use unguessable random names, but for full protection add `location ^~ /wp-content/uploads/advercio-flipbook/private/ { deny all; }` or define `ADVERCIO_FLIPBOOK_PRIVATE_DIR` in wp-config.php to a folder outside the web root.
+
+== Changelog ==
+
+= 1.0.0 =
+* Initial release.
+
+== Third-party libraries ==
+
+* PDF.js 4.10.38 – Apache License 2.0 – https://github.com/mozilla/pdf.js
+* StPageFlip (page-flip) 2.0.7 – MIT License – https://github.com/Nodlik/StPageFlip

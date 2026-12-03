@@ -83,35 +83,53 @@ final class Pdf_Validator {
 			return new \WP_Error( 'afb_truncated', __( 'The PDF appears to be truncated or corrupted (no end-of-file marker).', 'advercio-flipbook' ) );
 		}
 
-		// Streaming scan with overlap for keys split across chunk boundaries.
+		// Streaming scan of PDF object syntax only: stream payloads (images, fonts,
+		// compressed content) are skipped, otherwise random binary data produces
+		// false positives. Bounded memory: 1 MB chunks + small carry-over.
 		rewind( $fh );
-		$active    = array();
-		$encrypted = false;
-		$count     = 0;
+		$state = array(
+			'active'    => array(),
+			'encrypted' => false,
+			'count'     => 0,
+		);
+		$in_stream = false;
 		$carry     = '';
-		$chunk     = 1048576;
-		$pattern   = '#/(JavaScript|JS|Launch|EmbeddedFile|RichMedia|XFA|SubmitForm|ImportData)(?=[\s/<>\[\]\(\)]|$)#';
 		while ( ! feof( $fh ) ) {
-			$buf = $carry . (string) fread( $fh, $chunk ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
-			if ( preg_match_all( $pattern, $buf, $mm ) ) {
-				foreach ( $mm[1] as $key ) {
-					$active[ '/' . $key ] = true;
+			$buf   = $carry . (string) fread( $fh, 1048576 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
+			$len   = strlen( $buf );
+			$eof   = feof( $fh );
+			$pos   = 0;
+			$carry = '';
+			while ( $pos < $len ) {
+				if ( $in_stream ) {
+					$end = strpos( $buf, 'endstream', $pos );
+					if ( false === $end ) {
+						$carry = $eof ? '' : substr( $buf, max( $pos, $len - 9 ) );
+						break;
+					}
+					$pos       = $end + 9;
+					$in_stream = false;
+					continue;
 				}
-			}
-			if ( ! $encrypted && preg_match( '#/Encrypt[\s/<\d]#', $buf ) ) {
-				$encrypted = true;
-			}
-			if ( preg_match_all( '#/Type\s*/Pages\b[^>]*?/Count\s+(\d+)|/Count\s+(\d+)[^>]*?/Type\s*/Pages\b#s', $buf, $cm, PREG_SET_ORDER ) ) {
-				foreach ( $cm as $c ) {
-					$n     = (int) ( '' !== $c[1] ? $c[1] : ( $c[2] ?? 0 ) );
-					$count = max( $count, $n );
+				$start = self::find_stream_start( $buf, $pos );
+				if ( false === $start ) {
+					// Keep a tail so tokens split across chunks are seen next round.
+					$keep = $eof ? $len : max( $pos, $len - 8192 );
+					self::scan_syntax( substr( $buf, $pos, $keep - $pos ), $state );
+					$carry = substr( $buf, $keep );
+					break;
 				}
+				self::scan_syntax( substr( $buf, $pos, $start - $pos ), $state );
+				$pos       = $start + 6;
+				$in_stream = true;
 			}
-			$carry = substr( $buf, -256 );
 		}
+		$active    = $state['active'];
+		$encrypted = $state['encrypted'];
+		$count     = $state['count'];
 		fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 
-		$active = array_keys( $active );
+		$active = array_values( $active );
 		if ( $options['reject_active'] && $active ) {
 			return new \WP_Error(
 				'afb_active_content',
@@ -127,5 +145,52 @@ final class Pdf_Validator {
 			'version'   => $version,
 			'size'      => $size,
 		);
+	}
+
+	/**
+	 * Find the next "stream" keyword that starts a stream payload.
+	 *
+	 * @param string $buf Buffer.
+	 * @param int    $pos Offset.
+	 * @return int|false Offset of the keyword.
+	 */
+	private static function find_stream_start( string $buf, int $pos ) {
+		while ( false !== ( $i = strpos( $buf, 'stream', $pos ) ) ) { // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
+			$next = substr( $buf, $i + 6, 1 );
+			if ( ( $i < 3 || 'end' !== substr( $buf, $i - 3, 3 ) ) && ( "\r" === $next || "\n" === $next ) ) {
+				return $i;
+			}
+			$pos = $i + 6;
+		}
+		return false;
+	}
+
+	/**
+	 * Inspect a fragment of PDF object syntax.
+	 *
+	 * @param string $text  Fragment.
+	 * @param array  $state Accumulated state.
+	 */
+	private static function scan_syntax( string $text, array &$state ): void {
+		if ( '' === $text ) {
+			return;
+		}
+		if ( preg_match_all( '#/(JavaScript|JS|Launch|EmbeddedFile|RichMedia|XFA|SubmitForm|ImportData)(?=[\s/<>\[\]\(\)]|$)#', $text, $mm ) ) {
+			foreach ( $mm[1] as $key ) {
+				$state['active'][ '/' . $key ] = '/' . $key;
+			}
+		}
+		if ( ! $state['encrypted'] && preg_match( '#/Encrypt[\s/<\d]#', $text ) ) {
+			$state['encrypted'] = true;
+		}
+		// Anchored match, then confirm "/Type /Pages" nearby (one regex spanning
+		// large fragments can exhaust PCRE's backtrack limit).
+		if ( preg_match_all( '#/Count\s+(\d+)#', $text, $cm, PREG_OFFSET_CAPTURE ) ) {
+			foreach ( $cm[1] as $c ) {
+				if ( preg_match( '#/Type\s*/Pages\b#', substr( $text, max( 0, $c[1] - 4096 ), 8192 ) ) ) {
+					$state['count'] = max( $state['count'], (int) $c[0] );
+				}
+			}
+		}
 	}
 }

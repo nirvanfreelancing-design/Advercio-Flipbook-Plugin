@@ -4,3 +4,4 @@ vendor/
 /build/
 *.log
 tests/output/
+tests/fixtures/big.pdf
