@@ -1,0 +1,11 @@
+# TODO
+- [ ] P1 Foundation: bootstrap, autoloader, CPT, settings schema, activation, storage
+- [ ] P2 Admin dashboard (Dashboard, Library, Create, Customize, Analytics, Settings)
+- [ ] P3 Upload (chunked) + validation + processing + thumbnails + recovery + replace/delete
+- [ ] P4 Rendering engine (pdf.js + StPageFlip, lazy pages)
+- [ ] P5 Adaptive layout engine
+- [ ] P6 Toolbar (nav, slider, thumbs, TOC, search, zoom, fullscreen, keys, links, sound, download, print)
+- [ ] P7 Customization editor with live preview + device modes
+- [ ] P8 Shortcode, Gutenberg block, Elementor widget
+- [ ] P9 Security + performance tests, PHPCS, PHPStan, ESLint, browser tests
+- [ ] P10 Packaging, docs, zip
