@@ -1,6 +1,7 @@
 # Project Status
-**Version 1.1.1** — feature complete. Branch: `claude/busy-franklin-3sf2o9`.
+**Version 1.1.2** — feature complete. Branch: `claude/busy-franklin-3sf2o9`.
 
+- 1.1.2: one whole page on narrow screens regardless of layout/fit settings; sharper rendering (2x–3x, zoom-aware).
 - 1.1.1: share page isolated from theme overlays, fit-width auto height, centred lone cover, original file names on download.
 - 1.1.0: GitHub-release updater (`includes/class-updater.php`, `Update URI` header) + `.github/workflows/release.yml` (publishes a release when the version on `main` changes); Elementor hardening (element-cache exclusion, editor re-render clean-up, `element_ready` hook).
 - Installable package: `dist/advercio-flipbook.zip` (+ `.sha256`), built by `bin/build-zip.sh`.

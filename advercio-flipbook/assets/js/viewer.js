@@ -11,6 +11,9 @@
 	 * ------------------------------------------------------------------ */
 	const Layout = {
 		MIN_DOUBLE_PAGE_W: 260,
+		/** Below this width (px) a viewer is "narrow": one page, never cut at the sides. */
+		NARROW_W: 560,
+		MIN_FORCED_DOUBLE_PAGE_W: 200,
 		DOUBLE_RATIO: 0.66,
 		ZOOM_STEPS: [ 1, 1.25, 1.5, 2, 2.5, 3, 4 ],
 
@@ -27,11 +30,13 @@
 			if ( pref === 'single' ) {
 				return false;
 			}
-			if ( pref === 'double' ) {
-				return true;
-			}
 			const s1 = this.fitBox( availW, availH, aspect, 1 );
 			const s2 = this.fitBox( availW, availH, aspect, 2 );
+			if ( pref === 'double' ) {
+				// "Two-page spread" is honoured wherever two pages stay readable;
+				// phones and narrow columns get one page at a time.
+				return availW >= this.NARROW_W && s2.w >= this.MIN_FORCED_DOUBLE_PAGE_W;
+			}
 			if ( s2.w >= s1.w * 0.95 ) {
 				return true;
 			}
@@ -48,8 +53,14 @@
 			const availH = Math.max( 40, o.availH || 0 );
 			const double = this.chooseDouble( availW, availH, aspect, o.layout || 'auto' );
 			const cols = double ? 2 : 1;
+			let fit = o.fit;
+			// On narrow screens "fit height" and "actual size" would push the page past
+			// both sides; show the whole page width instead (zoom still enlarges).
+			if ( ! o.fitChosen && availW < this.NARROW_W && ( fit === 'height' || fit === 'actual' ) ) {
+				fit = 'container';
+			}
 			let pw;
-			switch ( o.fit ) {
+			switch ( fit ) {
 				case 'width':
 					pw = availW / cols;
 					break;
@@ -92,7 +103,9 @@
 
 		/** Canvas resolution budget: device pixel ratio capped by a pixel budget. */
 		renderScale( cssW, cssH, dpr, maxPixels ) {
-			let ratio = Math.min( Math.max( dpr || 1, 1 ), 2.5 );
+			// At least 2x so small print stays crisp on standard screens; up to 3x on
+			// high-density phones.
+			let ratio = Math.min( Math.max( dpr || 1, 2 ), 3 );
 			const px = cssW * cssH * ratio * ratio;
 			if ( px > maxPixels ) {
 				ratio = Math.sqrt( maxPixels / ( cssW * cssH ) );
@@ -209,8 +222,8 @@
 	function pixelBudget() {
 		const mem = navigator.deviceMemory || 4;
 		const screenPx = ( global.screen ? global.screen.width * global.screen.height : 2e6 ) * Math.pow( global.devicePixelRatio || 1, 2 );
-		const base = mem <= 2 ? 2.2e6 : mem <= 4 ? 4e6 : 8e6;
-		return Math.max( 1.5e6, Math.min( base, screenPx * 1.2 ) );
+		const base = mem <= 2 ? 3e6 : mem <= 4 ? 6e6 : 10e6;
+		return Math.max( 2.5e6, Math.min( base, screenPx * 2 ) );
 	}
 
 	/* Synthesised paper "swish" (no audio asset needed). */
@@ -750,6 +763,7 @@
 				availH,
 				aspect: this.aspect,
 				fit: this.fit,
+				fitChosen: !! this.fitChosen,
 				zoom: this.zoom,
 				layout: this.s.layout,
 				pdfW: this.pdfW,
@@ -823,6 +837,7 @@
 
 		setFit( mode ) {
 			this.fit = mode;
+			this.fitChosen = true; // Chosen by the visitor: no small-screen override.
 			this.zoom = 1;
 			this.computeLayout( true );
 			this.applyLayout();
@@ -1211,10 +1226,16 @@
 			}
 			const cssW = L.pageW;
 			const cssH = L.pageH;
-			const ratio = Layout.renderScale( cssW, cssH, global.devicePixelRatio || 1, this.maxPixels );
+			// Pages on screen while zoomed get a larger budget so zoomed text stays
+			// sharp; pages off screen keep the normal budget to save memory.
+			const onScreen = this.zoom > 1 && this.visibleIndexes().indexOf( i ) >= 0;
+			const budget = onScreen ? Math.min( this.maxPixels * this.zoom * this.zoom, this.maxPixels * 2, 16e6 ) : this.maxPixels;
+			let ratio = Layout.renderScale( cssW, cssH, global.devicePixelRatio || 1, budget );
+			// Browsers limit a canvas side to about 8k pixels.
+			ratio = Math.min( ratio, 8000 / Math.max( cssW, cssH ) );
 			const prev = this.rendered.get( i );
-			// Re-render only when the needed resolution grew by more than 20 %.
-			if ( prev && prev.width >= cssW * ratio * 0.83 ) {
+			// Re-render only when the needed resolution grew by more than 10 %.
+			if ( prev && prev.width >= cssW * ratio * 0.9 ) {
 				return;
 			}
 			let page;

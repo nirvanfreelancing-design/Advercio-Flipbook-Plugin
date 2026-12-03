@@ -19,7 +19,8 @@ test( 'wide container chooses double, narrow chooses single', () => {
 } );
 
 test( 'forced layout overrides auto', () => {
-	assert.strictEqual( Layout.chooseDouble( 300, 600, A4, 'double' ), true );
+	assert.strictEqual( Layout.chooseDouble( 1000, 600, A4, 'double' ), true );
+	assert.strictEqual( Layout.chooseDouble( 700, 1200, A4, 'double' ), true );
 	assert.strictEqual( Layout.chooseDouble( 2000, 800, A4, 'single' ), false );
 } );
 
@@ -47,7 +48,7 @@ test( 'fit width fills width, fit height fills height', () => {
 } );
 
 test( 'actual size uses 96/72 scaling and zoom is clamped', () => {
-	const L = Layout.compute( { availW: 400, availH: 400, aspect: A4, fit: 'actual', pdfW: 72, layout: 'single' } );
+	const L = Layout.compute( { availW: 800, availH: 400, aspect: A4, fit: 'actual', pdfW: 72, layout: 'single' } );
 	assert.strictEqual( L.pageW, 96 );
 	const z = Layout.compute( { availW: 400, availH: 400, aspect: A4, fit: 'container', zoom: 99, layout: 'single' } );
 	const z1 = Layout.compute( { availW: 400, availH: 400, aspect: A4, fit: 'container', zoom: 1, layout: 'single' } );
@@ -68,8 +69,23 @@ test( 'spreads with and without cover', () => {
 
 test( 'renderScale honours DPR and pixel budget', () => {
 	assert.strictEqual( Layout.renderScale( 100, 100, 2, 1e9 ), 2 );
-	assert.strictEqual( Layout.renderScale( 100, 100, 9, 1e9 ), 2.5 );
+	assert.strictEqual( Layout.renderScale( 100, 100, 9, 1e9 ), 3 );
+	assert.strictEqual( Layout.renderScale( 100, 100, 1, 1e9 ), 2, 'standard screens are supersampled 2x' );
 	const r = Layout.renderScale( 2000, 2000, 3, 4e6 );
 	assert.ok( 2000 * 2000 * r * r <= 4e6 + 1 );
 	assert.ok( Layout.renderScale( 10000, 10000, 1, 1e6 ) >= 0.5 );
+} );
+
+test( 'phones never get a forced two-page spread or pages cut at the sides', () => {
+	assert.strictEqual( Layout.chooseDouble( 344, 570, A4, 'double' ), false );
+	for ( const fit of [ 'height', 'actual', 'container', 'width' ] ) {
+		const L = Layout.compute( { availW: 344, availH: 570, aspect: A4, fit, layout: 'double', pdfW: 842 } );
+		assert.ok( ! L.double && ! L.overflowX, fit );
+	}
+	// A visitor choosing a fit mode from the toolbar is respected.
+	const chosen = Layout.compute( { availW: 344, availH: 570, aspect: A4, fit: 'height', fitChosen: true } );
+	assert.ok( chosen.overflowX );
+	// Wide screens keep "fit height".
+	const wide = Layout.compute( { availW: 1200, availH: 500, aspect: A4, fit: 'height', layout: 'single' } );
+	assert.ok( Math.abs( wide.pageH - 500 ) <= 1 );
 } );

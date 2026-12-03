@@ -35,6 +35,8 @@ Only values that differ from the global defaults are stored per flipbook, so cha
 
 **Download file name**: downloads use the PDF's original file name (any language). Flipbooks uploaded before version 1.1.1 use the flipbook title instead; rename the flipbook or use *Replace PDF* to change it.
 
+**Phones**: on screens or columns narrower than 560 px the reader always shows one whole page that fits the width, even if the flipbook is set to *Two-page spread*, *Fit height* or *Actual size* (visitors can still zoom, or pick a fit mode in the toolbar).
+
 **Fit mode tip**: *Fit container* shows whole pages inside the viewer. *Fit width* makes pages as wide as the column; with automatic height the viewer grows to the page height and visitors scroll the page.
 
 ## 5. The reader
