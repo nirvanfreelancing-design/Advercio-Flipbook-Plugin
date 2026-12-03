@@ -116,11 +116,15 @@ final class Renderer {
 	 * @return string
 	 */
 	public static function style_vars( array $s ): string {
-		$vars = array(
-			'--afb-accent' => $s['accent_color'],
-			'--afb-bg1'    => $s['background_color'],
-			'--afb-bg2'    => $s['background_color2'],
-		);
+		$schema = Settings::viewer_schema();
+		$vars   = array( '--afb-accent' => $s['accent_color'] );
+		// Custom background colors only; defaults let the light/dark theme choose.
+		if ( strtolower( $s['background_color'] ) !== strtolower( $schema['background_color']['default'] ) ) {
+			$vars['--afb-bg1'] = $s['background_color'];
+		}
+		if ( strtolower( $s['background_color2'] ) !== strtolower( $schema['background_color2']['default'] ) ) {
+			$vars['--afb-bg2'] = $s['background_color2'];
+		}
 		$css  = '';
 		foreach ( $vars as $k => $v ) {
 			$css .= $k . ':' . $v . ';';

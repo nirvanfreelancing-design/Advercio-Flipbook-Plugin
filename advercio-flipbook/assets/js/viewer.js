@@ -1740,6 +1740,7 @@
 		scan,
 		start,
 		instances,
+		loadPdfjs,
 		create( root, config ) {
 			if ( root.__afb ) {
 				root.__afb.destroy();

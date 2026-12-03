@@ -47,8 +47,7 @@
 	--afb-border: rgba(255, 255, 255, 0.12);
 	--afb-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
 }
-.afb-viewer.afb-theme-dark.afb-bg-color,
-.afb-viewer.afb-theme-dark.afb-bg-gradient { --afb-bg1: #1b1e36; --afb-bg2: #111426; }
+.afb-viewer.afb-theme-dark { --afb-bg1: #1b1e36; --afb-bg2: #111426; }
 @media (prefers-color-scheme: dark) {
 	.afb-viewer.afb-theme-auto {
 		--afb-surface: rgba(24, 27, 48, 0.86);
@@ -57,6 +56,8 @@
 		--afb-muted: #a3a6c2;
 		--afb-border: rgba(255, 255, 255, 0.12);
 		--afb-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+		--afb-bg1: #1b1e36;
+		--afb-bg2: #111426;
 	}
 }
 
@@ -164,10 +165,10 @@
 .afb-hidden { display: none !important; }
 .afb-at-start .afb-btn-prev, .afb-at-start .afb-btn-first, .afb-at-end .afb-btn-next, .afb-at-end .afb-btn-last { opacity: .35; pointer-events: none; }
 .afb-pager { display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.afb-page-input {
+.afb-viewer input.afb-page-input {
 	width: 4ch; min-width: 3ch; height: 28px; padding: 0 4px; margin: 0;
 	border: 1px solid var(--afb-border); border-radius: 7px; background: transparent; color: inherit;
-	font: inherit; text-align: center; box-shadow: none;
+	font: inherit; text-align: center; box-shadow: none !important; background: transparent !important; color: inherit !important; line-height: 26px; min-height: 0 !important; vertical-align: middle;
 }
 .afb-page-input:focus { outline: 2px solid var(--afb-accent); outline-offset: 0; border-color: transparent; }
 .afb-page-total { color: var(--afb-muted); }
@@ -225,7 +226,7 @@
 .afb-toc-item { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .afb-toc-item:hover, .afb-toc-item:focus-visible { background: color-mix(in srgb, var(--afb-accent) 10%, transparent); color: var(--afb-accent); outline: none; }
 .afb-search-form { margin: 0 0 8px; }
-.afb-search-input { width: 100%; height: 38px; padding: 0 12px; border: 1px solid var(--afb-border); border-radius: 10px; background: transparent; color: inherit; font: inherit; }
+.afb-viewer input.afb-search-input { width: 100%; height: 38px; padding: 0 12px; border: 1px solid var(--afb-border); border-radius: 10px; background: transparent; color: inherit; font: inherit; }
 .afb-search-input:focus { outline: 2px solid var(--afb-accent); border-color: transparent; }
 .afb-results { list-style: none; margin: 0; padding: 0; }
 .afb-result { display: block; width: 100%; padding: 8px 10px; margin: 0 0 4px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
