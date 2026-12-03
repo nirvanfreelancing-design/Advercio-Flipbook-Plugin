@@ -31,41 +31,165 @@ final class Settings {
 	 */
 	public static function viewer_schema(): array {
 		return array(
-			'theme'             => array( 'type' => 'enum', 'default' => 'light', 'options' => array( 'light', 'dark', 'auto' ) ),
-			'accent_color'      => array( 'type' => 'color', 'default' => '#7047EB' ),
-			'background_type'   => array( 'type' => 'enum', 'default' => 'gradient', 'options' => array( 'color', 'gradient', 'image', 'transparent' ) ),
-			'background_color'  => array( 'type' => 'color', 'default' => '#EEEDF7' ),
-			'background_color2' => array( 'type' => 'color', 'default' => '#D9D3F5' ),
-			'background_image'  => array( 'type' => 'attachment', 'default' => 0 ),
-			'layout'            => array( 'type' => 'enum', 'default' => 'auto', 'options' => array( 'auto', 'single', 'double' ) ),
-			'fit_mode'          => array( 'type' => 'enum', 'default' => 'container', 'options' => array( 'container', 'width', 'height', 'actual' ) ),
-			'height_mode'       => array( 'type' => 'enum', 'default' => 'auto', 'options' => array( 'auto', 'fixed', 'viewport' ) ),
-			'height'            => array( 'type' => 'int', 'default' => 640, 'min' => 240, 'max' => 3000 ),
-			'height_vh'         => array( 'type' => 'int', 'default' => 85, 'min' => 30, 'max' => 100 ),
-			'max_width'         => array( 'type' => 'int', 'default' => 0, 'min' => 0, 'max' => 5000 ),
-			'show_cover'        => array( 'type' => 'bool', 'default' => true ),
-			'page_shadows'      => array( 'type' => 'bool', 'default' => true ),
-			'shadow_opacity'    => array( 'type' => 'float', 'default' => 0.5, 'min' => 0, 'max' => 1 ),
-			'flip_speed'        => array( 'type' => 'int', 'default' => 800, 'min' => 200, 'max' => 2500 ),
-			'page_corners'      => array( 'type' => 'bool', 'default' => true ),
-			'start_page'        => array( 'type' => 'int', 'default' => 1, 'min' => 1, 'max' => 100000 ),
-			'toolbar_position'  => array( 'type' => 'enum', 'default' => 'bottom', 'options' => array( 'bottom', 'top' ) ),
-			'toolbar_style'     => array( 'type' => 'enum', 'default' => 'floating', 'options' => array( 'floating', 'bar' ) ),
-			'tb_thumbnails'     => array( 'type' => 'bool', 'default' => true ),
-			'tb_toc'            => array( 'type' => 'bool', 'default' => true ),
-			'tb_search'         => array( 'type' => 'bool', 'default' => true ),
-			'tb_zoom'           => array( 'type' => 'bool', 'default' => true ),
-			'tb_fullscreen'     => array( 'type' => 'bool', 'default' => true ),
-			'tb_slider'         => array( 'type' => 'bool', 'default' => true ),
-			'tb_share'          => array( 'type' => 'bool', 'default' => true ),
-			'tb_sound'          => array( 'type' => 'bool', 'default' => true ),
-			'sound'             => array( 'type' => 'bool', 'default' => false ),
-			'allow_download'    => array( 'type' => 'bool', 'default' => true ),
-			'allow_print'       => array( 'type' => 'bool', 'default' => true ),
-			'show_title'        => array( 'type' => 'bool', 'default' => true ),
-			'logo'              => array( 'type' => 'attachment', 'default' => 0 ),
-			'logo_url'          => array( 'type' => 'url', 'default' => '' ),
-			'show_branding'     => array( 'type' => 'bool', 'default' => true ),
+			'theme'             => array(
+				'type'    => 'enum',
+				'default' => 'light',
+				'options' => array( 'light', 'dark', 'auto' ),
+			),
+			'accent_color'      => array(
+				'type'    => 'color',
+				'default' => '#7047EB',
+			),
+			'background_type'   => array(
+				'type'    => 'enum',
+				'default' => 'gradient',
+				'options' => array( 'color', 'gradient', 'image', 'transparent' ),
+			),
+			'background_color'  => array(
+				'type'    => 'color',
+				'default' => '#EEEDF7',
+			),
+			'background_color2' => array(
+				'type'    => 'color',
+				'default' => '#D9D3F5',
+			),
+			'background_image'  => array(
+				'type'    => 'attachment',
+				'default' => 0,
+			),
+			'layout'            => array(
+				'type'    => 'enum',
+				'default' => 'auto',
+				'options' => array( 'auto', 'single', 'double' ),
+			),
+			'fit_mode'          => array(
+				'type'    => 'enum',
+				'default' => 'container',
+				'options' => array( 'container', 'width', 'height', 'actual' ),
+			),
+			'height_mode'       => array(
+				'type'    => 'enum',
+				'default' => 'auto',
+				'options' => array( 'auto', 'fixed', 'viewport' ),
+			),
+			'height'            => array(
+				'type'    => 'int',
+				'default' => 640,
+				'min'     => 240,
+				'max'     => 3000,
+			),
+			'height_vh'         => array(
+				'type'    => 'int',
+				'default' => 85,
+				'min'     => 30,
+				'max'     => 100,
+			),
+			'max_width'         => array(
+				'type'    => 'int',
+				'default' => 0,
+				'min'     => 0,
+				'max'     => 5000,
+			),
+			'show_cover'        => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'page_shadows'      => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'shadow_opacity'    => array(
+				'type'    => 'float',
+				'default' => 0.5,
+				'min'     => 0,
+				'max'     => 1,
+			),
+			'flip_speed'        => array(
+				'type'    => 'int',
+				'default' => 800,
+				'min'     => 200,
+				'max'     => 2500,
+			),
+			'page_corners'      => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'start_page'        => array(
+				'type'    => 'int',
+				'default' => 1,
+				'min'     => 1,
+				'max'     => 100000,
+			),
+			'toolbar_position'  => array(
+				'type'    => 'enum',
+				'default' => 'bottom',
+				'options' => array( 'bottom', 'top' ),
+			),
+			'toolbar_style'     => array(
+				'type'    => 'enum',
+				'default' => 'floating',
+				'options' => array( 'floating', 'bar' ),
+			),
+			'tb_thumbnails'     => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'tb_toc'            => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'tb_search'         => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'tb_zoom'           => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'tb_fullscreen'     => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'tb_slider'         => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'tb_share'          => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'tb_sound'          => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'sound'             => array(
+				'type'    => 'bool',
+				'default' => false,
+			),
+			'allow_download'    => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'allow_print'       => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'show_title'        => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'logo'              => array(
+				'type'    => 'attachment',
+				'default' => 0,
+			),
+			'logo_url'          => array(
+				'type'    => 'url',
+				'default' => '',
+			),
+			'show_branding'     => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
 		);
 	}
 
@@ -76,13 +200,38 @@ final class Settings {
 	 */
 	public static function plugin_schema(): array {
 		return array(
-			'max_upload_mb'        => array( 'type' => 'int', 'default' => 256, 'min' => 1, 'max' => 4096 ),
-			'reject_active_pdf'    => array( 'type' => 'bool', 'default' => true ),
-			'thumb_width'          => array( 'type' => 'int', 'default' => 360, 'min' => 120, 'max' => 800 ),
-			'generate_all_thumbs'  => array( 'type' => 'bool', 'default' => true ),
-			'analytics'            => array( 'type' => 'bool', 'default' => true ),
-			'delete_data'          => array( 'type' => 'bool', 'default' => false ),
-			'share_page'           => array( 'type' => 'bool', 'default' => true ),
+			'max_upload_mb'       => array(
+				'type'    => 'int',
+				'default' => 256,
+				'min'     => 1,
+				'max'     => 4096,
+			),
+			'reject_active_pdf'   => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'thumb_width'         => array(
+				'type'    => 'int',
+				'default' => 360,
+				'min'     => 120,
+				'max'     => 800,
+			),
+			'generate_all_thumbs' => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'analytics'           => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			'delete_data'         => array(
+				'type'    => 'bool',
+				'default' => false,
+			),
+			'share_page'          => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
 		);
 	}
 
@@ -219,7 +368,7 @@ final class Settings {
 	public static function rest_schema(): array {
 		$props = array();
 		foreach ( self::viewer_schema() as $key => $def ) {
-			$map = array(
+			$map           = array(
 				'bool'       => 'boolean',
 				'int'        => 'integer',
 				'attachment' => 'integer',

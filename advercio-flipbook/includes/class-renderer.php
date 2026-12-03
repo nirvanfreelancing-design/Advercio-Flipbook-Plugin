@@ -125,7 +125,7 @@ final class Renderer {
 		if ( strtolower( $s['background_color2'] ) !== strtolower( $schema['background_color2']['default'] ) ) {
 			$vars['--afb-bg2'] = $s['background_color2'];
 		}
-		$css  = '';
+		$css = '';
 		foreach ( $vars as $k => $v ) {
 			$css .= $k . ':' . $v . ';';
 		}

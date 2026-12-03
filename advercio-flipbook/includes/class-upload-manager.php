@@ -49,7 +49,7 @@ final class Upload_Manager {
 		if ( ! preg_match( '/\.pdf$/i', $filename ) ) {
 			return new \WP_Error( 'afb_bad_ext', __( 'Only PDF files are allowed.', 'advercio-flipbook' ), array( 'status' => 415 ) );
 		}
-		if ( ! Storage::ensure() || ! is_writable( Storage::tmp_dir() ) ) {
+		if ( ! Storage::ensure() || ! is_writable( Storage::tmp_dir() ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- direct stream I/O on private storage.
 			return new \WP_Error( 'afb_storage', __( 'Upload directory is not writable.', 'advercio-flipbook' ), array( 'status' => 500 ) );
 		}
 		// Rough free-space guard.
@@ -66,7 +66,7 @@ final class Upload_Manager {
 			'created'  => time(),
 		);
 		file_put_contents( self::path( $id, 'json' ), wp_json_encode( $session ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-		touch( self::path( $id, 'part' ) );
+		touch( self::path( $id, 'part' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_touch -- direct stream I/O on private storage.
 		return array(
 			'upload_id'  => $id,
 			'chunk_size' => (int) apply_filters( 'advercio_flipbook_chunk_size', 2 * MB_IN_BYTES ),

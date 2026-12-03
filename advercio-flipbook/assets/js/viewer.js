@@ -87,13 +87,6 @@
 			for ( ; i < count; i += 2 ) {
 				out.push( i + 1 < count ? [ i, i + 1 ] : [ i ] );
 			}
-			if ( showCover && count > 2 && count % 2 === 0 ) {
-				// StPageFlip shows the back cover alone when the count is even.
-				const last = out[ out.length - 1 ];
-				if ( last.length === 1 ) {
-					return out;
-				}
-			}
 			return out;
 		},
 
@@ -1591,7 +1584,7 @@
 				await navigator.clipboard.writeText( url );
 				this.notify( t( 'copied' ) );
 			} catch ( e ) {
-				global.prompt( t( 'share' ), url ); // eslint-disable-line no-alert
+				global.prompt( t( 'share' ), url );
 			}
 		}
 

@@ -329,9 +329,7 @@ final class Rest_Controller {
 		);
 	}
 
-	/* ---------------------------------------------------------------- *
-	 * Permissions
-	 * ---------------------------------------------------------------- */
+	// Permissions.
 
 	/**
 	 * Can manage flipbooks at all.
@@ -388,9 +386,7 @@ final class Rest_Controller {
 		return current_user_can( 'delete_post', $post->ID );
 	}
 
-	/* ---------------------------------------------------------------- *
-	 * Flipbooks
-	 * ---------------------------------------------------------------- */
+	// Flipbooks.
 
 	/**
 	 * List flipbooks the user may edit.
@@ -741,8 +737,8 @@ final class Rest_Controller {
 		if ( ! $post || ! Flipbook::can_view( $post ) || 'publish' !== $post->post_status ) {
 			return new \WP_Error( 'rest_not_found', __( 'Flipbook not found.', 'advercio-flipbook' ), array( 'status' => 404 ) );
 		}
-		$event   = $request['event'];
-		$windows = array(
+		$event    = $request['event'];
+		$windows  = array(
 			'view' => 30 * MINUTE_IN_SECONDS,
 			'page' => 2,
 		);
@@ -753,9 +749,7 @@ final class Rest_Controller {
 		return rest_ensure_response( array( 'recorded' => $recorded ) );
 	}
 
-	/* ---------------------------------------------------------------- *
-	 * Uploads
-	 * ---------------------------------------------------------------- */
+	// Uploads.
 
 	/**
 	 * Start upload.
@@ -813,9 +807,7 @@ final class Rest_Controller {
 		return rest_ensure_response( array( 'deleted' => true ) );
 	}
 
-	/* ---------------------------------------------------------------- *
-	 * Stats & settings
-	 * ---------------------------------------------------------------- */
+	// Stats & settings.
 
 	/**
 	 * Stats.

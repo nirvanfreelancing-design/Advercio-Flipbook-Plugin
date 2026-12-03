@@ -1,0 +1,50 @@
+# User Guide
+
+## 1. Create a flipbook
+**Flipbooks → Create Flipbook** — drag a PDF onto the drop zone (or click to browse, or pick an existing PDF from the Media Library).
+
+1. **Upload** — sent in resumable chunks with a progress bar. If the connection drops it resumes from the last chunk.
+2. **Validation** — the server checks the PDF signature, MIME type and structure and rejects non-PDFs, truncated files and (optionally) PDFs with active content such as JavaScript.
+3. **Processing** — your browser reads metadata, page size and the outline, and renders the cover and page thumbnails, uploading them progressively. Keep the tab open until it completes; if it is interrupted, open the flipbook again and processing resumes where it stopped.
+4. **Done** — you get the shortcode and links to customise or preview.
+
+## 2. Library and dashboard
+- **Dashboard**: totals, recent flipbooks, views over time and quick actions.
+- **Flipbook Library**: search, filter by status, grid of covers with page count, size and date. Per item: Edit, Preview, Copy shortcode and Delete; **Replace PDF** is in the flipbook editor.
+
+## 3. Customise (visual editor)
+Open a flipbook to get a live preview with **Desktop / Tablet / Mobile** frames (and rotate). Changes apply instantly; **Save** (or Ctrl/Cmd+S) stores them.
+
+| Section | Options |
+|---|---|
+| Appearance | Light/dark theme, accent colour, background (solid, gradient, image) |
+| Layout | Auto / single / double page, fit mode (Container, Width, Height, Actual size), height (auto, fixed px, % of viewport), max width, cover shown alone |
+| Pages | Page shadows and strength, flip speed, page-corner hints, start page |
+| Toolbar | Position (top/bottom), style (floating/bar), each button on/off (thumbnails, contents, search, zoom, fullscreen, download, print, share, sound) |
+| Branding | Logo + link, title, "powered by" badge |
+| Access | Public or logged-in users only, WordPress status (draft/private/published) and optional password |
+
+Only values that differ from the global defaults are stored per flipbook, so changing **Settings → Viewer defaults** updates every flipbook that has not overridden that value.
+
+## 4. Embed
+- **Shortcode**: `[advercio_flipbook id="123"]`
+  Optional: `height="auto|600px|80vh"`, `layout="auto|single|double"`, `fit="container|width|height|actual"`, `theme="light|dark"`, `start="5"`, `max_width="900"`, `class="my-class"`.
+- **Gutenberg**: block **Advercio Flipbook** (choose flipbook, height, layout, fit, theme).
+- **Elementor**: widget **Advercio Flipbook** (same controls). Elementor is optional.
+- **Share page**: with *Settings → Public share pages* on, published flipbooks get a full-screen page at `/flipbook/<slug>/`.
+
+## 5. The reader
+- Adapts to its container (not the device): double-page spreads where they fit, single pages otherwise. Works in narrow columns, sidebars, tabs and pop-ups.
+- Navigation: arrows, page slider, page number box, thumbnails, table of contents, search (highlights matching pages), zoom with pinch/pan, fullscreen, keyboard (←/→ or PageUp/PageDown/Space, Home/End, + / − / 0 for zoom, F for fullscreen, Esc), swipe.
+- Clickable PDF links (internal page links and external URLs).
+- Optional page-flip sound, download and print buttons.
+- Toolbar buttons that do not fit move into a **More** menu automatically.
+
+## 6. Analytics
+**Flipbooks → Analytics**: views, page turns, downloads, prints, shares, fullscreen and searches per day and per flipbook. Views by editors of the flipbook are not counted; repeated events are throttled. No personal data or cookies are stored (counters only). Can be disabled in Settings.
+
+## 7. Settings
+Upload limit, reject PDFs with active content, thumbnail width, generate thumbnails for every page, analytics on/off, public share pages, which roles may create flipbooks (none / own only / all), viewer defaults, delete data on uninstall.
+
+## 8. Replace or delete
+**Replace PDF** (in the editor) keeps the ID, shortcode, settings and statistics, and regenerates thumbnails. **Delete** removes the flipbook, its PDF, thumbnails and statistics.

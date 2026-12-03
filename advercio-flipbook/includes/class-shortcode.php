@@ -42,7 +42,7 @@ final class Shortcode {
 			is_array( $atts ) ? $atts : array(),
 			'advercio_flipbook'
 		);
-		$id = absint( $atts['id'] );
+		$id   = absint( $atts['id'] );
 		if ( ! $id ) {
 			return '';
 		}

@@ -55,3 +55,9 @@ explicitly; we flip its orientation by mutating its settings – no re-instantia
 Capabilities on every REST route + `map_meta_cap` per post; nonces for cookie auth (never as
 authorization); `sanitize_*`/schema validation server-side; escaping in templates; `$wpdb->prepare`;
 realpath containment for every file operation; images re-encoded; PDFs never in public URLs.
+
+## Tooling & tests
+- `tests/js` – node:test unit tests for the Layout engine (exported via `module.exports` when `document` is undefined).
+- `tests/integration/run.php` – security/integration suite run with `wp eval-file` against a live site (uses real HTTP for delivery, nonce and multipart tests).
+- `tests/browser` – Playwright: responsive matrix and admin end-to-end.
+- `bin/vendor.sh` copies pdf.js/StPageFlip from node_modules; `bin/build-zip.sh` stages `advercio-flipbook/` (no tests/dev files), lints PHP and writes `dist/advercio-flipbook.zip`.

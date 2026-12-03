@@ -1,0 +1,36 @@
+const globals = {
+	window: 'readonly', document: 'readonly', navigator: 'readonly', console: 'readonly', setTimeout: 'readonly', clearTimeout: 'readonly',
+	requestAnimationFrame: 'readonly', cancelAnimationFrame: 'readonly', ResizeObserver: 'readonly', IntersectionObserver: 'readonly',
+	MutationObserver: 'readonly', fetch: 'readonly', URL: 'readonly', URLSearchParams: 'readonly', FormData: 'readonly', Blob: 'readonly',
+	AudioContext: 'readonly', location: 'readonly', getComputedStyle: 'readonly', HTMLElement: 'readonly', CustomEvent: 'readonly',
+	Event: 'readonly', localStorage: 'readonly', AbortController: 'readonly', Promise: 'readonly', Image: 'readonly', XMLHttpRequest: 'readonly',
+	setInterval: 'readonly', clearInterval: 'readonly', performance: 'readonly', alert: 'readonly', confirm: 'readonly', wp: 'readonly',
+	module: 'writable', require: 'readonly', globalThis: 'readonly', self: 'readonly', process: 'readonly', __dirname: 'readonly',
+	elementor: 'readonly', history: 'readonly', jQuery: 'readonly', File: 'readonly', DOMParser: 'readonly', KeyboardEvent: 'readonly', Node: 'readonly',
+};
+module.exports = [
+	{ ignores: [ 'advercio-flipbook/assets/vendor/**', 'node_modules/**', 'vendor/**', 'dist/**', 'build/**' ] },
+	{
+		files: [ '**/*.js' ],
+		languageOptions: { ecmaVersion: 2022, sourceType: 'script', globals },
+		rules: {
+			'no-undef': 'error',
+			'no-unused-vars': [ 'error', { args: 'none', caughtErrors: 'none' } ],
+			'no-redeclare': 'error',
+			'no-dupe-keys': 'error',
+			'no-unreachable': 'error',
+			'no-constant-condition': [ 'error', { checkLoops: false } ],
+			'no-empty': [ 'error', { allowEmptyCatch: true } ],
+			'eqeqeq': [ 'error', 'smart' ],
+			'no-eval': 'error',
+			'no-implied-eval': 'error',
+			'no-new-func': 'error',
+			'no-script-url': 'error',
+			'no-self-compare': 'error',
+			'no-fallthrough': 'error',
+			'no-unsafe-finally': 'error',
+			'no-useless-escape': 'warn',
+			'prefer-const': 'warn',
+		},
+	},
+];

@@ -131,7 +131,7 @@
 			ta.value = text;
 			document.body.appendChild( ta );
 			ta.select();
-			document.execCommand( 'copy' ); // eslint-disable-line @wordpress/no-unsafe-wp-apis
+			document.execCommand( 'copy' );
 			ta.remove();
 		}
 		toast( __( 'Copied to clipboard' ) );

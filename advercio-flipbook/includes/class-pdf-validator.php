@@ -87,7 +87,7 @@ final class Pdf_Validator {
 		// compressed content) are skipped, otherwise random binary data produces
 		// false positives. Bounded memory: 1 MB chunks + small carry-over.
 		rewind( $fh );
-		$state = array(
+		$state     = array(
 			'active'    => array(),
 			'encrypted' => false,
 			'count'     => 0,

@@ -1,0 +1,21 @@
+{
+	"name": "advercio/advercio-flipbook",
+	"description": "Development tooling for the Advercio Flipbook WordPress plugin.",
+	"type": "project",
+	"license": "GPL-2.0-or-later",
+	"require-dev": {
+		"wp-coding-standards/wpcs": "^3.1",
+		"phpstan/phpstan": "^1.12",
+		"szepeviktor/phpstan-wordpress": "^1.3",
+		"php-stubs/wordpress-stubs": "^6.6"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		}
+	},
+	"scripts": {
+		"lint:php": "phpcs",
+		"analyse": "phpstan analyse --memory-limit=1G"
+	}
+}

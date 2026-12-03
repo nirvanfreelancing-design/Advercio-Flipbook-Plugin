@@ -1,0 +1,586 @@
+# Copyright (C) 2026 Advercio
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-03T09:22:50+00:00\n"
+"Project-Id-Version: Advercio Flipbook 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/advercio-flipbook\n"
+"X-Domain: advercio-flipbook\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: advercio-flipbook.php:3
+#: includes/admin/class-admin.php:65
+#: includes/integrations/class-elementor-widget.php:36
+#: templates/admin/shell.php:23
+#: assets/js/block.js:57
+#: assets/js/block.js:61
+msgid "Advercio Flipbook"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: advercio-flipbook.php:4
+msgid "https://advercio.com/flipbook"
+msgstr ""
+
+#. Description of the plugin
+#: advercio-flipbook.php:5
+msgid "Turn PDFs into responsive, realistic page-flip flipbooks. Self-hosted, secure and adaptive on every screen."
+msgstr ""
+
+#. Author of the plugin
+#: advercio-flipbook.php:9
+#: includes/integrations/class-elementor.php:35
+msgid "Advercio"
+msgstr ""
+
+#. Author URI of the plugin
+#: advercio-flipbook.php:10
+msgid "https://advercio.com"
+msgstr ""
+
+#: advercio-flipbook.php:30
+msgid "Advercio Flipbook requires PHP 7.4 or newer."
+msgstr ""
+
+#: includes/admin/class-admin.php:51
+#: includes/class-plugin.php:84
+#: templates/admin/shell.php:11
+msgid "Dashboard"
+msgstr ""
+
+#: includes/admin/class-admin.php:52
+msgid "Flipbook Library"
+msgstr ""
+
+#: includes/admin/class-admin.php:53
+msgid "Create Flipbook"
+msgstr ""
+
+#: includes/admin/class-admin.php:54
+msgid "Customize"
+msgstr ""
+
+#: includes/admin/class-admin.php:55
+#: templates/admin/shell.php:14
+msgid "Analytics"
+msgstr ""
+
+#: includes/admin/class-admin.php:56
+#: templates/admin/shell.php:15
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-admin.php:65
+#: includes/class-post-type.php:40
+msgid "Flipbooks"
+msgstr ""
+
+#: includes/class-assets.php:74
+msgid "Loading flipbook…"
+msgstr ""
+
+#: includes/class-assets.php:75
+msgid "This flipbook could not be loaded."
+msgstr ""
+
+#: includes/class-assets.php:76
+msgid "This PDF is password protected and cannot be displayed."
+msgstr ""
+
+#: includes/class-assets.php:77
+msgid "Previous page"
+msgstr ""
+
+#: includes/class-assets.php:78
+msgid "Next page"
+msgstr ""
+
+#: includes/class-assets.php:79
+msgid "First page"
+msgstr ""
+
+#: includes/class-assets.php:80
+msgid "Last page"
+msgstr ""
+
+#: includes/class-assets.php:81
+msgid "Zoom in"
+msgstr ""
+
+#: includes/class-assets.php:82
+msgid "Zoom out"
+msgstr ""
+
+#: includes/class-assets.php:83
+#: includes/integrations/class-elementor-widget.php:164
+#: assets/js/block.js:50
+msgid "Fit mode"
+msgstr ""
+
+#: includes/class-assets.php:84
+msgid "Fit to container"
+msgstr ""
+
+#: includes/class-assets.php:85
+#: includes/integrations/class-elementor-widget.php:169
+#: assets/js/block.js:50
+msgid "Fit width"
+msgstr ""
+
+#: includes/class-assets.php:86
+#: includes/integrations/class-elementor-widget.php:170
+#: assets/js/block.js:50
+msgid "Fit height"
+msgstr ""
+
+#: includes/class-assets.php:87
+#: includes/integrations/class-elementor-widget.php:171
+#: assets/js/block.js:50
+msgid "Actual size"
+msgstr ""
+
+#: includes/class-assets.php:88
+msgid "Fullscreen"
+msgstr ""
+
+#: includes/class-assets.php:89
+msgid "Exit fullscreen"
+msgstr ""
+
+#: includes/class-assets.php:90
+msgid "Thumbnails"
+msgstr ""
+
+#: includes/class-assets.php:91
+msgid "Table of contents"
+msgstr ""
+
+#: includes/class-assets.php:92
+msgid "This document has no table of contents."
+msgstr ""
+
+#: includes/class-assets.php:93
+msgid "Search"
+msgstr ""
+
+#: includes/class-assets.php:94
+msgid "Search in document…"
+msgstr ""
+
+#: includes/class-assets.php:95
+msgid "No results found."
+msgstr ""
+
+#. translators: %d: number of search results
+#: includes/class-assets.php:97
+#, php-format
+msgid "%d results"
+msgstr ""
+
+#. translators: 1: current page, 2: total pages
+#: includes/class-assets.php:99
+#, php-format
+msgid "Searching… page %1$d of %2$d"
+msgstr ""
+
+#: includes/class-assets.php:100
+#: templates/viewer.php:25
+msgid "Download PDF"
+msgstr ""
+
+#: includes/class-assets.php:101
+msgid "Print"
+msgstr ""
+
+#: includes/class-assets.php:102
+msgid "Share"
+msgstr ""
+
+#: includes/class-assets.php:103
+msgid "Link copied to clipboard"
+msgstr ""
+
+#: includes/class-assets.php:104
+msgid "Page-flip sound"
+msgstr ""
+
+#: includes/class-assets.php:105
+msgid "More"
+msgstr ""
+
+#: includes/class-assets.php:106
+msgid "Close"
+msgstr ""
+
+#: includes/class-assets.php:107
+msgid "Page"
+msgstr ""
+
+#. translators: 1: current page label, 2: total pages
+#: includes/class-assets.php:109
+#, php-format
+msgid "Page %1$s of %2$d"
+msgstr ""
+
+#: includes/class-assets.php:110
+msgid "Go to page"
+msgstr ""
+
+#: includes/class-assets.php:111
+#: includes/integrations/class-elementor-widget.php:155
+#: assets/js/block.js:49
+msgid "Single page"
+msgstr ""
+
+#: includes/class-assets.php:112
+#: includes/integrations/class-elementor-widget.php:156
+#: assets/js/block.js:49
+msgid "Two-page spread"
+msgstr ""
+
+#: includes/class-assets.php:113
+msgid "Flipbook viewer"
+msgstr ""
+
+#: includes/class-document-endpoint.php:86
+msgid "Document not found."
+msgstr ""
+
+#: includes/class-pdf-validator.php:41
+#: includes/class-pdf-validator.php:53
+msgid "Uploaded file could not be read."
+msgstr ""
+
+#: includes/class-pdf-validator.php:45
+msgid "The file is empty or too small to be a PDF."
+msgstr ""
+
+#: includes/class-pdf-validator.php:48
+#: includes/class-upload-manager.php:46
+msgid "The file exceeds the maximum allowed size."
+msgstr ""
+
+#: includes/class-pdf-validator.php:60
+#: includes/class-upload-manager.php:136
+msgid "The file is not a valid PDF (missing PDF signature)."
+msgstr ""
+
+#. translators: %s: detected MIME type
+#: includes/class-pdf-validator.php:74
+#, php-format
+msgid "The file content type (%s) is not PDF."
+msgstr ""
+
+#: includes/class-pdf-validator.php:83
+msgid "The PDF appears to be truncated or corrupted (no end-of-file marker)."
+msgstr ""
+
+#. translators: %s: list of PDF keys
+#: includes/class-pdf-validator.php:137
+#, php-format
+msgid "This PDF contains active content (%s) and was rejected by your security settings."
+msgstr ""
+
+#: includes/class-post-type.php:41
+#: includes/integrations/class-elementor-widget.php:112
+#: includes/integrations/class-elementor-widget.php:116
+#: templates/admin/shell.php:28
+#: assets/js/block.js:39
+#: assets/js/block.js:46
+msgid "Flipbook"
+msgstr ""
+
+#: includes/class-renderer.php:153
+msgid "Advercio Flipbook: flipbook not found or not published."
+msgstr ""
+
+#. translators: %s: login URL
+#: includes/class-renderer.php:163
+#, php-format
+msgid "Please <a href=\"%s\">log in</a> to view this flipbook."
+msgstr ""
+
+#: includes/class-renderer.php:172
+msgid "Advercio Flipbook: this flipbook has no PDF yet."
+msgstr ""
+
+#: includes/class-rest-controller.php:370
+#: includes/class-rest-controller.php:384
+#: includes/class-rest-controller.php:738
+msgid "Flipbook not found."
+msgstr ""
+
+#: includes/class-rest-controller.php:501
+msgid "Sorry, you are not allowed to upload files."
+msgstr ""
+
+#: includes/class-rest-controller.php:508
+#: includes/class-upload-manager.php:84
+msgid "Invalid upload session."
+msgstr ""
+
+#: includes/class-rest-controller.php:522
+#: includes/class-rest-controller.php:530
+msgid "Media item not found."
+msgstr ""
+
+#: includes/class-rest-controller.php:526
+msgid "The selected media item is not a PDF."
+msgstr ""
+
+#: includes/class-rest-controller.php:606
+msgid "Untitled flipbook"
+msgstr ""
+
+#: includes/class-rest-controller.php:623
+msgid "Sorry, you are not allowed to publish flipbooks."
+msgstr ""
+
+#: includes/class-rest-controller.php:660
+msgid "The flipbook could not be deleted."
+msgstr ""
+
+#: includes/class-rest-controller.php:679
+msgid "No thumbnail received."
+msgstr ""
+
+#: includes/class-rest-controller.php:684
+msgid "Invalid page number."
+msgstr ""
+
+#: includes/class-rest-controller.php:822
+msgid "Sorry, you are not allowed to view these stats."
+msgstr ""
+
+#: includes/class-thumbnails.php:30
+msgid "Invalid thumbnail file."
+msgstr ""
+
+#: includes/class-thumbnails.php:34
+msgid "Thumbnail must be a JPEG, PNG or WebP image."
+msgstr ""
+
+#: includes/class-thumbnails.php:49
+msgid "Thumbnail directory is not writable."
+msgstr ""
+
+#: includes/class-thumbnails.php:56
+msgid "Thumbnail could not be processed."
+msgstr ""
+
+#: includes/class-thumbnails.php:67
+msgid "Invalid thumbnail path."
+msgstr ""
+
+#: includes/class-thumbnails.php:71
+msgid "Thumbnail could not be saved."
+msgstr ""
+
+#: includes/class-upload-manager.php:43
+msgid "Invalid file size."
+msgstr ""
+
+#: includes/class-upload-manager.php:50
+msgid "Only PDF files are allowed."
+msgstr ""
+
+#: includes/class-upload-manager.php:53
+#: includes/class-upload-manager.php:173
+msgid "Upload directory is not writable."
+msgstr ""
+
+#: includes/class-upload-manager.php:58
+msgid "Not enough disk space for this upload."
+msgstr ""
+
+#: includes/class-upload-manager.php:88
+#: includes/class-upload-manager.php:93
+#: includes/class-upload-manager.php:97
+msgid "Upload session expired or not found."
+msgstr ""
+
+#: includes/class-upload-manager.php:118
+msgid "Invalid chunk size."
+msgstr ""
+
+#: includes/class-upload-manager.php:124
+msgid "Unexpected chunk offset."
+msgstr ""
+
+#: includes/class-upload-manager.php:132
+msgid "Chunk exceeds declared file size."
+msgstr ""
+
+#: includes/class-upload-manager.php:140
+msgid "Could not write upload chunk."
+msgstr ""
+
+#: includes/class-upload-manager.php:161
+msgid "Upload is incomplete."
+msgstr ""
+
+#: includes/class-upload-manager.php:179
+msgid "Could not store the PDF."
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:101
+#: assets/js/block.js:37
+msgid "— Select a flipbook —"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:125
+msgid "Height"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:128
+#: includes/integrations/class-elementor-widget.php:153
+#: includes/integrations/class-elementor-widget.php:167
+#: includes/integrations/class-elementor-widget.php:182
+#: assets/js/block.js:49
+#: assets/js/block.js:50
+#: assets/js/block.js:51
+msgid "Flipbook default"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:129
+msgid "Automatic (fits content)"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:130
+msgid "Fixed (px)"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:131
+msgid "Viewport (vh)"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:139
+msgid "Height value"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:150
+#: assets/js/block.js:49
+msgid "Page layout"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:154
+#: assets/js/block.js:49
+msgid "Adaptive"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:168
+#: assets/js/block.js:50
+msgid "Fit container"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:179
+#: assets/js/block.js:51
+msgid "Theme"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:183
+#: assets/js/block.js:51
+msgid "Light"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:184
+#: assets/js/block.js:51
+msgid "Dark"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:185
+#: assets/js/block.js:51
+msgid "Follow system"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:201
+msgid "Select a flipbook in the widget settings."
+msgstr ""
+
+#: templates/admin/shell.php:12
+msgid "Library"
+msgstr ""
+
+#: templates/admin/shell.php:13
+msgid "Create"
+msgstr ""
+
+#: templates/admin/shell.php:30
+msgid "Flipbook sections"
+msgstr ""
+
+#: templates/admin/shell.php:42
+msgid "Advercio Flipbook requires JavaScript in the admin area."
+msgstr ""
+
+#. translators: %s: flipbook title
+#: templates/viewer.php:14
+#, php-format
+msgid "Flipbook: %s"
+msgstr ""
+
+#: assets/js/block.js:48
+msgid "Height (auto, 600px or 80vh)"
+msgstr ""
+
+#: assets/js/block.js:48
+msgid "Leave empty to use the flipbook setting."
+msgstr ""
+
+#: assets/js/block.js:61
+msgid "Choose a flipbook to embed."
+msgstr ""
+
+#: assets/js/block.js:63
+msgid "Create a flipbook"
+msgstr ""
+
+#: assets/js/block.js:70
+msgid "pages"
+msgstr ""
+
+#: assets/js/block.js:70
+msgid "The interactive flipbook is shown on the published page."
+msgstr ""
+
+#: blocks/flipbook/block.json
+msgctxt "block title"
+msgid "Advercio Flipbook"
+msgstr ""
+
+#: blocks/flipbook/block.json
+msgctxt "block description"
+msgid "Embed a responsive PDF flipbook."
+msgstr ""
+
+#: blocks/flipbook/block.json
+msgctxt "block keyword"
+msgid "pdf"
+msgstr ""
+
+#: blocks/flipbook/block.json
+msgctxt "block keyword"
+msgid "flipbook"
+msgstr ""
+
+#: blocks/flipbook/block.json
+msgctxt "block keyword"
+msgid "magazine"
+msgstr ""
+
+#: blocks/flipbook/block.json
+msgctxt "block keyword"
+msgid "catalog"
+msgstr ""
+
+#: blocks/flipbook/block.json
+msgctxt "block keyword"
+msgid "brochure"
+msgstr ""

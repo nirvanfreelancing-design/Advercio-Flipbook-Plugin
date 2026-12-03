@@ -122,28 +122,28 @@ final class Admin {
 		wp_set_script_translations( 'advercio-flipbook-admin', 'advercio-flipbook', ADVERCIO_FLIPBOOK_DIR . 'languages' );
 
 		$data = array(
-			'page'       => $page,
-			'restUrl'    => esc_url_raw( rest_url( Rest_Controller::NS . '/' ) ),
-			'nonce'      => wp_create_nonce( 'wp_rest' ),
-			'adminUrl'   => admin_url( 'admin.php' ),
-			'version'    => ADVERCIO_FLIPBOOK_VERSION,
-			'user'       => wp_get_current_user()->display_name,
-			'caps'       => array(
+			'page'     => $page,
+			'restUrl'  => esc_url_raw( rest_url( Rest_Controller::NS . '/' ) ),
+			'nonce'    => wp_create_nonce( 'wp_rest' ),
+			'adminUrl' => admin_url( 'admin.php' ),
+			'version'  => ADVERCIO_FLIPBOOK_VERSION,
+			'user'     => wp_get_current_user()->display_name,
+			'caps'     => array(
 				'settings' => current_user_can( Post_Type::SETTINGS_CAP ),
 				'upload'   => current_user_can( 'upload_files' ),
 				'publish'  => current_user_can( 'publish_afb_flipbooks' ),
 				'others'   => current_user_can( 'edit_others_afb_flipbooks' ),
 			),
-			'options'    => array(
-				'maxUploadMb'  => (int) Settings::get( 'max_upload_mb' ),
-				'serverMaxMb'  => (int) floor( wp_max_upload_size() / MB_IN_BYTES ),
-				'thumbWidth'   => (int) Settings::get( 'thumb_width' ),
-				'generateAll'  => (bool) Settings::get( 'generate_all_thumbs' ),
-				'analytics'    => (bool) Settings::get( 'analytics' ),
-				'sharePage'    => (bool) Settings::get( 'share_page' ),
+			'options'  => array(
+				'maxUploadMb' => (int) Settings::get( 'max_upload_mb' ),
+				'serverMaxMb' => (int) floor( wp_max_upload_size() / MB_IN_BYTES ),
+				'thumbWidth'  => (int) Settings::get( 'thumb_width' ),
+				'generateAll' => (bool) Settings::get( 'generate_all_thumbs' ),
+				'analytics'   => (bool) Settings::get( 'analytics' ),
+				'sharePage'   => (bool) Settings::get( 'share_page' ),
 			),
-			'defaults'   => Settings::all()['viewer'],
-			'schema'     => Settings::viewer_schema(),
+			'defaults' => Settings::all()['viewer'],
+			'schema'   => Settings::viewer_schema(),
 		);
 		if ( 'edit' === $page ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only routing parameter; access checked below.

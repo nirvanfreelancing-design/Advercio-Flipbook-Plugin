@@ -7,12 +7,12 @@
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
-$advercio_fb_opts = get_option( 'advercio_flipbook_settings', array() );
+$afb_opts = get_option( 'advercio_flipbook_settings', array() );
 
-if ( is_array( $advercio_fb_opts ) && ! empty( $advercio_fb_opts['delete_data'] ) ) {
+if ( is_array( $afb_opts ) && ! empty( $afb_opts['delete_data'] ) ) {
 	global $wpdb;
 
-	$advercio_fb_ids = get_posts(
+	$afb_ids = get_posts(
 		array(
 			'post_type'      => 'afb_flipbook',
 			'post_status'    => 'any',
@@ -20,25 +20,25 @@ if ( is_array( $advercio_fb_opts ) && ! empty( $advercio_fb_opts['delete_data'] 
 			'fields'         => 'ids',
 		)
 	);
-	foreach ( $advercio_fb_ids as $advercio_fb_id ) {
-		wp_delete_post( $advercio_fb_id, true );
+	foreach ( $afb_ids as $afb_id ) {
+		wp_delete_post( $afb_id, true );
 	}
 
 	// Remove the whole storage tree (private + public), contained in uploads.
-	$advercio_fb_uploads = wp_upload_dir( null, false );
-	$advercio_fb_base    = trailingslashit( $advercio_fb_uploads['basedir'] ) . 'advercio-flipbook';
-	$advercio_fb_real    = realpath( $advercio_fb_base );
-	$advercio_fb_root    = realpath( $advercio_fb_uploads['basedir'] );
-	if ( $advercio_fb_real && $advercio_fb_root && 0 === strpos( $advercio_fb_real, $advercio_fb_root . DIRECTORY_SEPARATOR ) && ! is_link( $advercio_fb_base ) ) {
-		$advercio_fb_it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $advercio_fb_real, FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::CHILD_FIRST );
-		foreach ( $advercio_fb_it as $advercio_fb_file ) {
-			if ( $advercio_fb_file->isDir() && ! $advercio_fb_file->isLink() ) {
-				@rmdir( $advercio_fb_file->getPathname() ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+	$afb_uploads = wp_upload_dir( null, false );
+	$afb_base    = trailingslashit( $afb_uploads['basedir'] ) . 'advercio-flipbook';
+	$afb_real    = realpath( $afb_base );
+	$afb_root    = realpath( $afb_uploads['basedir'] );
+	if ( $afb_real && $afb_root && 0 === strpos( $afb_real, $afb_root . DIRECTORY_SEPARATOR ) && ! is_link( $afb_base ) ) {
+		$afb_it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $afb_real, FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::CHILD_FIRST );
+		foreach ( $afb_it as $afb_file ) {
+			if ( $afb_file->isDir() && ! $afb_file->isLink() ) {
+				@rmdir( $afb_file->getPathname() ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
 			} else {
-				wp_delete_file( $advercio_fb_file->getPathname() );
+				wp_delete_file( $afb_file->getPathname() );
 			}
 		}
-		@rmdir( $advercio_fb_real ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+		@rmdir( $afb_real ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
 	}
 
 	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}afb_stats" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
@@ -47,10 +47,10 @@ if ( is_array( $advercio_fb_opts ) && ! empty( $advercio_fb_opts['delete_data'] 
 	delete_option( 'advercio_flipbook_db' );
 	delete_option( 'advercio_flipbook_flush' );
 
-	$advercio_fb_caps = array( 'edit_afb_flipbooks', 'edit_others_afb_flipbooks', 'edit_private_afb_flipbooks', 'edit_published_afb_flipbooks', 'publish_afb_flipbooks', 'read_private_afb_flipbooks', 'delete_afb_flipbooks', 'delete_others_afb_flipbooks', 'delete_private_afb_flipbooks', 'delete_published_afb_flipbooks', 'manage_afb_settings' );
-	foreach ( wp_roles()->role_objects as $advercio_fb_role ) {
-		foreach ( $advercio_fb_caps as $advercio_fb_cap ) {
-			$advercio_fb_role->remove_cap( $advercio_fb_cap );
+	$afb_caps = array( 'edit_afb_flipbooks', 'edit_others_afb_flipbooks', 'edit_private_afb_flipbooks', 'edit_published_afb_flipbooks', 'publish_afb_flipbooks', 'read_private_afb_flipbooks', 'delete_afb_flipbooks', 'delete_others_afb_flipbooks', 'delete_private_afb_flipbooks', 'delete_published_afb_flipbooks', 'manage_afb_settings' );
+	foreach ( wp_roles()->role_objects as $afb_role ) {
+		foreach ( $afb_caps as $afb_cap ) {
+			$afb_role->remove_cap( $afb_cap );
 		}
 	}
 }

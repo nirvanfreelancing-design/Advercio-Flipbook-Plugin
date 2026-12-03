@@ -93,7 +93,7 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 			array(
 				'post_type'      => Post_Type::NAME,
 				'post_status'    => array( 'publish', 'private', 'draft' ),
-				'posts_per_page' => 200,
+				'posts_per_page' => 200, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- bounded list for the editor control.
 				'orderby'        => 'modified',
 				'order'          => 'DESC',
 			)
@@ -125,10 +125,10 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 				'label'   => __( 'Height', 'advercio-flipbook' ),
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'options' => array(
-					''      => __( 'Flipbook default', 'advercio-flipbook' ),
-					'auto'  => __( 'Automatic (fits content)', 'advercio-flipbook' ),
-					'px'    => __( 'Fixed (px)', 'advercio-flipbook' ),
-					'vh'    => __( 'Viewport (vh)', 'advercio-flipbook' ),
+					''     => __( 'Flipbook default', 'advercio-flipbook' ),
+					'auto' => __( 'Automatic (fits content)', 'advercio-flipbook' ),
+					'px'   => __( 'Fixed (px)', 'advercio-flipbook' ),
+					'vh'   => __( 'Viewport (vh)', 'advercio-flipbook' ),
 				),
 				'default' => '',
 			)
@@ -212,7 +212,7 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 		} elseif ( 'vh' === $mode && $value ) {
 			$height = min( 100, $value ) . 'vh';
 		}
-		echo Renderer::render( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in template.
+		$html = Renderer::render(
 			$id,
 			array(
 				'height' => $height,
@@ -221,5 +221,6 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 				'theme'  => $s['theme'] ?? '',
 			)
 		);
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped template output.
 	}
 }

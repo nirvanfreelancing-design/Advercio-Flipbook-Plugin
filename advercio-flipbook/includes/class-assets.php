@@ -65,12 +65,12 @@ final class Assets {
 	public static function viewer_globals(): array {
 		$v = ADVERCIO_FLIPBOOK_URL . 'assets/vendor/pdfjs/';
 		return array(
-			'pdfjs'    => $v . 'pdf.min.js?ver=4.10.38',
-			'worker'   => $v . 'pdf.worker.min.js?ver=4.10.38',
-			'cMapUrl'  => $v . 'cmaps/',
-			'fontUrl'  => $v . 'standard_fonts/',
-			'restUrl'  => esc_url_raw( rest_url( Rest_Controller::NS . '/' ) ),
-			'i18n'     => array(
+			'pdfjs'   => $v . 'pdf.min.js?ver=4.10.38',
+			'worker'  => $v . 'pdf.worker.min.js?ver=4.10.38',
+			'cMapUrl' => $v . 'cmaps/',
+			'fontUrl' => $v . 'standard_fonts/',
+			'restUrl' => esc_url_raw( rest_url( Rest_Controller::NS . '/' ) ),
+			'i18n'    => array(
 				'loading'      => __( 'Loading flipbook…', 'advercio-flipbook' ),
 				'error'        => __( 'This flipbook could not be loaded.', 'advercio-flipbook' ),
 				'password'     => __( 'This PDF is password protected and cannot be displayed.', 'advercio-flipbook' ),
@@ -93,7 +93,9 @@ final class Assets {
 				'search'       => __( 'Search', 'advercio-flipbook' ),
 				'searchPh'     => __( 'Search in document…', 'advercio-flipbook' ),
 				'noResults'    => __( 'No results found.', 'advercio-flipbook' ),
+				/* translators: %d: number of search results */
 				'results'      => __( '%d results', 'advercio-flipbook' ),
+				/* translators: 1: current page, 2: total pages */
 				'searching'    => __( 'Searching… page %1$d of %2$d', 'advercio-flipbook' ),
 				'download'     => __( 'Download PDF', 'advercio-flipbook' ),
 				'print'        => __( 'Print', 'advercio-flipbook' ),
@@ -103,6 +105,7 @@ final class Assets {
 				'more'         => __( 'More', 'advercio-flipbook' ),
 				'close'        => __( 'Close', 'advercio-flipbook' ),
 				'page'         => __( 'Page', 'advercio-flipbook' ),
+				/* translators: 1: current page label, 2: total pages */
 				'pageOf'       => __( 'Page %1$s of %2$d', 'advercio-flipbook' ),
 				'goToPage'     => __( 'Go to page', 'advercio-flipbook' ),
 				'single'       => __( 'Single page', 'advercio-flipbook' ),
